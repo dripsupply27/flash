@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flashcards.ie — Free Irish Exam Flashcards</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f3;
+    --surface: #ffffff;
+    --surface2: #f1efe8;
+    --border: rgba(0,0,0,0.10);
+    --border2: rgba(0,0,0,0.18);
+    --text: #1a1a18;
+    --text2: #5f5e5a;
+    --text3: #9a9891;
+    --green: #3b6d11;
+    --green-mid: #639922;
+    --green-light: #eaf3de;
+    --green-dark: #27500a;
+    --amber: #ba7517;
+    --amber-light: #faeeda;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+    --coral: #993c1d;
+    --coral-light: #faece7;
+    --purple: #534ab7;
+    --purple-light: #eeedfe;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --surface: #252523;
+      --surface2: #2c2c2a;
+      --border: rgba(255,255,255,0.10);
+      --border2: rgba(255,255,255,0.18);
+      --text: #eeece4;
+      --text2: #b4b2a9;
+      --text3: #6e6d68;
+      --green-light: #1a2e0a;
+      --amber-light: #2a1e08;
+      --blue-light: #091929;
+      --coral-light: #2a1009;
+      --purple-light: #14114a;
+      --teal-light: #061f19;
+    }
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  .nav {
+    background: var(--surface);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    height: 58px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+  }
+  .logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--green);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--text2); font-weight: 400; }
+  .nav-links { display: flex; gap: 4px; margin-left: auto; }
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    color: var(--text2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.12s, color 0.12s;
+  }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--green-light); color: var(--green); font-weight: 500; }
+
+  .page { display: none; padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  .hero { text-align: center; padding: 3rem 0 2rem; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+  .hero p {
+    font-size: 16px;
+    color: var(--text2);
+    max-width: 500px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.65;
+  }
+  .hero-search {
+    display: flex;
+    gap: 8px;
+    max-width: 440px;
+    margin: 0 auto 2.5rem;
+  }
+  .hero-search input {
+    flex: 1;
+    padding: 11px 16px;
+    border: 0.5px solid var(--border2);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .hero-search input:focus { border-color: var(--green-mid); }
+  .search-btn {
+    background: var(--green-mid);
+    color: #fff;
+    border: none;
+    padding: 11px 20px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .search-btn:hover { background: var(--green); }
+
+  .stats-banner {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 700; color: var(--green); }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+  .level-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+  }
+  .level-tab {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 8px 22px;
+    border-radius: 24px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text2);
+    transition: all 0.12s;
+  }
+  .level-tab:hover { border-color: var(--border2); color: var(--text); }
+  .level-tab.active {
+    background: var(--green-light);
+    border-color: var(--green-mid);
+    color: var(--green);
+    font-weight: 500;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    margin-bottom: 2.5rem;
+  }
+  .subject-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+    position: relative;
+    overflow: hidden;
+  }
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .subject-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+  .subject-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+  .subject-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .subject-count { font-size: 12px; color: var(--text3); margin-top: 3px; }
+  .subject-levels { display: flex; gap: 4px; margin-top: 8px; }
+  .level-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+  }
+  .level-badge.jc { background: var(--blue-light); color: var(--blue); }
+  .level-badge.lc { background: var(--amber-light); color: var(--amber); }
+
+  .deck-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+  }
+  .back-btn {
+    background: none;
+    border: 0.5px solid var(--border2);
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text2);
+    transition: background 0.12s;
+    white-space: nowrap;
+  }
+  .back-btn:hover { background: var(--surface2); }
+  .deck-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .deck-subtitle { font-size: 13px; color: var(--text2); margin-top: 2px; }
+
+  .topic-filter {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+  }
+  .topic-pill {
+    background: var(--surface2);
+    border: none;
+    padding: 6px 14px;
+    border-radius: 16px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text2);
+    transition: background 0.12s, color 0.12s;
+  }
+  .topic-pill:hover { background: var(--border); }
+  .topic-pill.active { background: var(--green-light); color: var(--green); font-weight: 500; }
+
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 10px;
+  }
+  .deck-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.12s;
+  }
+  .deck-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+  .deck-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    letter-spacing: 0.04em;
+  }
+  .deck-tag.jc { background: var(--blue-light); color: var(--blue); }
+  .deck-tag.lc { background: var(--amber-light); color: var(--amber); }
+  .deck-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .deck-meta { font-size: 12px; color: var(--text3); }
+  .progress-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 10px; }
+  .progress-fill { height: 100%; background: var(--green-mid); border-radius: 2px; transition: width 0.4s; }
+
+  .study-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 1rem;
+  }
+  .study-info { flex: 1; }
+  .study-title { font-size: 18px; font-weight: 700; }
+  .study-progress-text { font-size: 13px; color: var(--text2); margin-top: 3px; }
+  .progress-bar-wide { height: 5px; background: var(--border); border-radius: 3px; margin-bottom: 1.75rem; }
+  .progress-fill-wide { height: 100%; background: var(--green-mid); border-radius: 3px; transition: width 0.4s; }
+
+  .flashcard-wrap {
+    perspective: 1200px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .flashcard {
+    position: relative;
+    min-height: 300px;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: var(--radius-xl);
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: var(--radius-xl);
+    border: 0.5px solid var(--border);
+    background: var(--surface);
+    padding: 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 300px;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    background: var(--green-light);
+    border-color: transparent;
+  }
+  .card-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin-bottom: 1rem;
+  }
+  .card-back .card-label { color: var(--green); }
+  .card-question {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+    max-width: 600px;
+  }
+  .card-answer {
+    font-size: 15px;
+    color: var(--green-dark);
+    line-height: 1.65;
+    max-width: 620px;
+  }
+  .card-source {
+    font-size: 11px;
+    color: var(--text3);
+    margin-top: 1rem;
+    font-style: italic;
+  }
+
+  /* IMAGE CARDS */
+  .card-image-wrap {
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 1rem;
+  }
+  .card-image-wrap svg {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  .card-image-label {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .answer-diagram {
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 0.75rem;
+  }
+  .answer-diagram svg { width: 100%; height: auto; border-radius: 8px; }
+
+  .flip-hint {
+    text-align: center;
+    font-size: 13px;
+    color: var(--text3);
+    margin-bottom: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .flip-hint::before { content: '↕'; font-size: 14px; }
+
+  .rating-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .rate-btn {
+    flex: 1;
+    max-width: 200px;
+    padding: 11px;
+    border-radius: var(--radius);
+    border: 0.5px solid var(--border2);
+    background: var(--surface);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text2);
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .rate-btn.good:hover { background: var(--green-light); border-color: var(--green-mid); color: var(--green); }
+  .rate-btn.bad:hover { background: var(--coral-light); border-color: var(--coral); color: var(--coral); }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  .nav-card-btn {
+    background: none;
+    border: 0.5px solid var(--border2);
+    padding: 9px 24px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--text2);
+    font-weight: 500;
+    transition: background 0.12s;
+  }
+  .nav-card-btn:hover { background: var(--surface2); }
+  .nav-card-btn.primary {
+    background: var(--green-mid);
+    color: #fff;
+    border-color: transparent;
+  }
+  .nav-card-btn.primary:hover { background: var(--green); }
+
+  .keyboard-hint {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text3);
+    margin-top: 1.25rem;
+  }
+  .kbd {
+    display: inline-block;
+    background: var(--surface2);
+    border: 0.5px solid var(--border2);
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: monospace;
+    font-size: 11px;
+    color: var(--text2);
+  }
+
+  .completion {
+    text-align: center;
+    padding: 3.5rem 1rem;
+  }
+  .completion-icon { font-size: 52px; margin-bottom: 1rem; }
+  .completion h2 { font-size: 26px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .completion p { color: var(--text2); font-size: 15px; margin-bottom: 2rem; }
+  .stats-row-complete {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  .stat-chip {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    padding: 14px 28px;
+    border-radius: var(--radius-lg);
+    text-align: center;
+    min-width: 110px;
+  }
+  .stat-chip .stat-num { font-size: 28px; font-weight: 700; color: var(--text); display: block; }
+  .stat-chip .stat-label { font-size: 12px; color: var(--text3); margin-top: 3px; display: block; }
+  .completion-btns { display: flex; gap: 10px; justify-content: center; }
+
+  .result-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    margin-bottom: 8px;
+    transition: border-color 0.15s;
+  }
+  .result-item:hover { border-color: var(--border2); }
+  .result-subject {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .result-q { font-size: 14px; color: var(--text); }
+  .result-tags { display: flex; gap: 6px; margin-top: 8px; }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    color: var(--text3);
+    font-size: 15px;
+  }
+  .empty-icon { font-size: 36px; display: block; margin-bottom: 12px; }
+
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text3);
+    font-size: 13px;
+    border-top: 0.5px solid var(--border);
+    margin-top: 4rem;
+  }
+  footer a { color: var(--text2); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 24px; }
+    .subject-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .deck-grid { grid-template-columns: 1fr; }
+    .rating-row { flex-direction: column; align-items: center; }
+    .rate-btn { max-width: 100%; width: 100%; }
+    .stats-banner { gap: 1.25rem; }
+    .hero-search { flex-direction: column; }
+    .search-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="#" onclick="showPage('home');return false;">🍀 flashcards<span>.ie</span></a>
+  <div class="nav-links">
+    <button class="nav-btn active" id="nav-home" onclick="showPage('home')">Home</button>
+    <button class="nav-btn" id="nav-browse" onclick="showPage('browse')">Browse</button>
+  </div>
+</nav>
+
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">🇮🇪 Free · No sign-up · Past papers</div>
+    <h1>Study smarter for<br>your Irish exams</h1>
+    <p>Hundreds of free flashcards for every Junior Cert and Leaving Cert subject, built from past exam papers at examinations.ie.</p>
+    <div class="hero-search">
+      <input type="text" id="search-input" placeholder="Search e.g. photosynthesis, quadratic, 1916…" onkeydown="if(event.key==='Enter')submitSearch()">
+      <button class="search-btn" onclick="submitSearch()">Search</button>
+    </div>
+    <div class="stats-banner">
+      <div class="stat-item"><div class="stat-num" id="total-cards">0</div><div class="stat-label">Flashcards</div></div>
+      <div class="stat-item"><div class="stat-num" id="total-decks">0</div><div class="stat-label">Decks</div></div>
+      <div class="stat-item"><div class="stat-num" id="total-subjects">0</div><div class="stat-label">Subjects</div></div>
+    </div>
+  </div>
+  <div class="level-tabs">
+    <button class="level-tab active" id="tab-all" onclick="filterLevel('all')">All Subjects</button>
+    <button class="level-tab" id="tab-jc" onclick="filterLevel('jc')">Junior Cert</button>
+    <button class="level-tab" id="tab-lc" onclick="filterLevel('lc')">Leaving Cert</button>
+  </div>
+  <div class="section-label">Choose a subject</div>
+  <div class="subject-grid" id="subject-grid"></div>
+</div>
+
+<div class="page" id="page-browse">
+  <div class="deck-header">
+    <button class="back-btn" onclick="showPage('home')">← Home</button>
+    <div><div class="deck-title" id="browse-title">All Subjects</div></div>
+  </div>
+  <div class="subject-grid" id="browse-grid" style="margin-bottom:2rem"></div>
+</div>
+
+<div class="page" id="page-decks">
+  <div class="deck-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div>
+      <div class="deck-title" id="deck-page-title">Subject</div>
+      <div class="deck-subtitle" id="deck-page-subtitle"></div>
+    </div>
+  </div>
+  <div class="topic-filter" id="topic-filter"></div>
+  <div class="deck-grid" id="deck-grid"></div>
+</div>
+
+<div class="page" id="page-study">
+  <div class="study-header">
+    <button class="back-btn" onclick="backFromStudy()">← Back</button>
+    <div class="study-info">
+      <div class="study-title" id="study-title"></div>
+      <div class="study-progress-text" id="study-progress-text"></div>
+    </div>
+  </div>
+  <div class="progress-bar-wide"><div class="progress-fill-wide" id="study-progress-bar" style="width:0%"></div></div>
+
+  <div class="flashcard-wrap" onclick="flipCard()" id="flashcard-wrap">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front">
+        <div class="card-label">Question</div>
+        <div id="card-front-image" class="card-image-wrap" style="display:none"></div>
+        <div class="card-question" id="card-q"></div>
+        <div class="card-source" id="card-src"></div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">Answer</div>
+        <div id="card-back-image" class="answer-diagram" style="display:none"></div>
+        <div class="card-answer" id="card-a"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flip-hint" id="flip-hint">Click card to reveal answer</div>
+
+  <div class="rating-row" id="rating-row" style="display:none">
+    <button class="rate-btn bad" onclick="rateCard(false)">😬 Need more practice</button>
+    <button class="rate-btn good" onclick="rateCard(true)">✅ Got it!</button>
+  </div>
+
+  <div class="nav-row">
+    <button class="nav-card-btn" onclick="prevCard()">← Prev</button>
+    <button class="nav-card-btn primary" onclick="nextCard()">Next →</button>
+  </div>
+  <div class="keyboard-hint">
+    <span class="kbd">Space</span> flip &nbsp;
+    <span class="kbd">→</span> next &nbsp;
+    <span class="kbd">←</span> prev &nbsp;
+    <span class="kbd">G</span> got it &nbsp;
+    <span class="kbd">P</span> practice
+  </div>
+</div>
+
+<div class="page" id="page-complete">
+  <div class="completion">
+    <div class="completion-icon">🎉</div>
+    <h2>Deck complete!</h2>
+    <p>You've finished all the cards in this deck. Keep going!</p>
+    <div class="stats-row-complete">
+      <div class="stat-chip"><span class="stat-num" id="stat-got" style="color:var(--green)">0</span><span class="stat-label">Got it</span></div>
+      <div class="stat-chip"><span class="stat-num" id="stat-practice">0</span><span class="stat-label">Need practice</span></div>
+      <div class="stat-chip"><span class="stat-num" id="stat-pct" style="color:var(--amber)">0%</span><span class="stat-label">Score</span></div>
+    </div>
+    <div class="completion-btns">
+      <button class="nav-card-btn" onclick="backFromStudy()">← Back to decks</button>
+      <button class="nav-card-btn primary" onclick="restartDeck()">Study again</button>
+    </div>
+  </div>
+</div>
+
+<div class="page" id="page-search">
+  <div class="deck-header">
+    <button class="back-btn" onclick="showPage('home')">← Back</button>
+    <div class="deck-title" id="search-title">Search results</div>
+  </div>
+  <div id="search-results"></div>
+</div>
+
+<footer>
+  <p>flashcards.ie — Free Irish exam flashcards. Content based on past papers from <a href="https://www.examinations.ie" target="_blank">examinations.ie</a>.</p>
+  <p style="margin-top:6px">Junior Cert &amp; Leaving Cert · All subjects · No sign-up required</p>
+</footer>
+
+<script>
+/* ── SVG DIAGRAMS ── */
+const DIAGRAMS = {
+  volcano: `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="background:#f0f4ff;border-radius:8px">
+    <defs><linearGradient id="lava" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ff6b00"/><stop offset="100%" style="stop-color:#cc2200"/></linearGradient>
+    <linearGradient id="rock" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7a6a5a"/><stop offset="100%" style="stop-color:#4a3a2a"/></linearGradient></defs>
+    <!-- mountain body -->
+    <polygon points="150,20 30,200 270,200" fill="url(#rock)" stroke="#3a2a1a" stroke-width="1.5"/>
+    <!-- magma chamber -->
+    <ellipse cx="150" cy="178" rx="45" ry="18" fill="#ff4400" opacity="0.9"/>
+    <!-- main vent -->
+    <rect x="144" y="80" width="12" height="100" fill="#cc2200" opacity="0.8"/>
+    <!-- eruption plume -->
+    <ellipse cx="150" cy="25" rx="22" ry="30" fill="#888" opacity="0.6"/>
+    <ellipse cx="135" cy="18" rx="14" ry="18" fill="#999" opacity="0.5"/>
+    <ellipse cx="165" cy="20" rx="16" ry="20" fill="#777" opacity="0.5"/>
+    <!-- lava flow left -->
+    <path d="M140 95 Q100 140 80 190" stroke="url(#lava)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- lava flow right -->
+    <path d="M160 110 Q200 150 220 190" stroke="url(#lava)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <!-- labels -->
+    <text x="150" y="14" text-anchor="middle" font-size="9" fill="#333" font-weight="bold">Ash Cloud</text>
+    <text x="240" y="178" text-anchor="start" font-size="9" fill="#333" font-weight="bold">A</text>
+    <text x="90" y="155" text-anchor="end" font-size="9" fill="#333" font-weight="bold">B</text>
+    <text x="150" y="195" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">C</text>
+    <text x="150" y="85" text-anchor="start" font-size="9" fill="#ffd" font-weight="bold">D</text>
+    <text x="148" y="55" text-anchor="middle" font-size="9" fill="#333" font-weight="bold">E</text>
+  </svg>`,
+
+  volcanoAnswer: `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="background:#f0f4ff;border-radius:8px">
+    <defs><linearGradient id="lava2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#ff6b00"/><stop offset="100%" style="stop-color:#cc2200"/></linearGradient>
+    <linearGradient id="rock2" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#7a6a5a"/><stop offset="100%" style="stop-color:#4a3a2a"/></linearGradient></defs>
+    <polygon points="150,20 30,200 270,200" fill="url(#rock2)" stroke="#3a2a1a" stroke-width="1.5"/>
+    <ellipse cx="150" cy="178" rx="45" ry="18" fill="#ff4400" opacity="0.9"/>
+    <rect x="144" y="80" width="12" height="100" fill="#cc2200" opacity="0.8"/>
+    <ellipse cx="150" cy="25" rx="22" ry="30" fill="#888" opacity="0.6"/>
+    <ellipse cx="135" cy="18" rx="14" ry="18" fill="#999" opacity="0.5"/>
+    <ellipse cx="165" cy="20" rx="16" ry="20" fill="#777" opacity="0.5"/>
+    <path d="M140 95 Q100 140 80 190" stroke="url(#lava2)" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M160 110 Q200 150 220 190" stroke="url(#lava2)" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="240" y="178" text-anchor="start" font-size="8" fill="#333" font-weight="bold">A = Lava Flow</text>
+    <text x="50" y="148" text-anchor="start" font-size="8" fill="#333" font-weight="bold">B = Lava Flow</text>
+    <text x="100" y="200" text-anchor="middle" font-size="8" fill="#fff" font-weight="bold">C = Magma Chamber</text>
+    <text x="165" y="88" text-anchor="start" font-size="8" fill="#ffd" font-weight="bold">D = Main Vent</text>
+    <text x="148" y="10" text-anchor="middle" font-size="8" fill="#333" font-weight="bold">E = Ash/Pyroclastic Cloud</text>
+    <line x1="240" y1="172" x2="220" y2="185" stroke="#333" stroke-width="0.8"/>
+    <line x1="75" y1="144" x2="86" y2="165" stroke="#333" stroke-width="0.8"/>
+    <line x1="148" y1="184" x2="148" y2="193" stroke="#fff" stroke-width="0.8"/>
+    <line x1="163" y1="86" x2="150" y2="100" stroke="#ffd" stroke-width="0.8"/>
+  </svg>`,
+
+  plantCell: `<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" style="background:#f0fff4;border-radius:8px">
+    <!-- cell wall -->
+    <rect x="20" y="20" width="240" height="200" rx="8" fill="#c8e6c9" stroke="#4caf50" stroke-width="4"/>
+    <!-- cell membrane -->
+    <rect x="28" y="28" width="224" height="184" rx="6" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/>
+    <!-- vacuole -->
+    <ellipse cx="140" cy="120" rx="75" ry="65" fill="#b3e5fc" stroke="#4fc3f7" stroke-width="1.5"/>
+    <!-- nucleus -->
+    <ellipse cx="90" cy="80" rx="28" ry="22" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/>
+    <ellipse cx="90" cy="80" rx="12" ry="10" fill="#f9a825" opacity="0.5"/>
+    <!-- chloroplasts -->
+    <ellipse cx="195" cy="70" rx="18" ry="10" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <ellipse cx="55" cy="165" rx="18" ry="10" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <ellipse cx="215" cy="170" rx="16" ry="9" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <!-- mitochondria -->
+    <ellipse cx="170" cy="50" rx="14" ry="8" fill="#ffcc80" stroke="#e65100" stroke-width="1.2"/>
+    <!-- labels -->
+    <text x="70" y="57" font-size="9" fill="#555" font-weight="bold">A</text>
+    <text x="135" y="118" font-size="9" fill="#0277bd" font-weight="bold">B</text>
+    <text x="193" y="68" font-size="9" fill="#fff" font-weight="bold">C</text>
+    <text x="168" y="48" font-size="9" fill="#333" font-weight="bold">D</text>
+    <text x="25" y="38" font-size="9" fill="#2e7d32" font-weight="bold">E</text>
+  </svg>`,
+
+  plantCellAnswer: `<svg viewBox="0 0 280 240" xmlns="http://www.w3.org/2000/svg" style="background:#f0fff4;border-radius:8px">
+    <rect x="20" y="20" width="240" height="200" rx="8" fill="#c8e6c9" stroke="#4caf50" stroke-width="4"/>
+    <rect x="28" y="28" width="224" height="184" rx="6" fill="#e8f5e9" stroke="#81c784" stroke-width="1.5"/>
+    <ellipse cx="140" cy="120" rx="75" ry="65" fill="#b3e5fc" stroke="#4fc3f7" stroke-width="1.5"/>
+    <ellipse cx="90" cy="80" rx="28" ry="22" fill="#fff9c4" stroke="#f9a825" stroke-width="2"/>
+    <ellipse cx="90" cy="80" rx="12" ry="10" fill="#f9a825" opacity="0.5"/>
+    <ellipse cx="195" cy="70" rx="18" ry="10" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <ellipse cx="55" cy="165" rx="18" ry="10" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <ellipse cx="215" cy="170" rx="16" ry="9" fill="#66bb6a" stroke="#388e3c" stroke-width="1.5"/>
+    <ellipse cx="170" cy="50" rx="14" ry="8" fill="#ffcc80" stroke="#e65100" stroke-width="1.2"/>
+    <text x="60" y="54" font-size="8" fill="#555" font-weight="bold">A = Nucleus</text>
+    <text x="110" y="122" font-size="8" fill="#0277bd" font-weight="bold">B = Vacuole</text>
+    <text x="185" y="84" font-size="8" fill="#2e7d32" font-weight="bold">C = Chloroplast</text>
+    <text x="155" y="43" font-size="8" fill="#bf360c" font-weight="bold">D = Mitochondria</text>
+    <text x="22" y="17" font-size="8" fill="#2e7d32" font-weight="bold">E = Cell Wall</text>
+  </svg>`,
+
+  heart: `<svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" style="background:#fff5f5;border-radius:8px">
+    <ellipse cx="80" cy="80" rx="55" ry="65" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+    <ellipse cx="200" cy="80" rx="55" ry="65" fill="#b3e5fc" stroke="#1565c0" stroke-width="1.5"/>
+    <ellipse cx="80" cy="155" rx="55" ry="55" fill="#ef9a9a" stroke="#c62828" stroke-width="1.5"/>
+    <ellipse cx="200" cy="155" rx="55" ry="55" fill="#64b5f6" stroke="#0d47a1" stroke-width="1.5"/>
+    <!-- dividers -->
+    <line x1="140" y1="20" x2="140" y2="200" stroke="#333" stroke-width="2" stroke-dasharray="4,3"/>
+    <line x1="20" y1="118" x2="260" y2="118" stroke="#333" stroke-width="2" stroke-dasharray="4,3"/>
+    <!-- labels -->
+    <text x="80" y="80" text-anchor="middle" font-size="10" fill="#555" font-weight="bold">A</text>
+    <text x="200" y="80" text-anchor="middle" font-size="10" fill="#555" font-weight="bold">B</text>
+    <text x="80" y="158" text-anchor="middle" font-size="10" fill="#555" font-weight="bold">C</text>
+    <text x="200" y="158" text-anchor="middle" font-size="10" fill="#555" font-weight="bold">D</text>
+    <!-- arrows -->
+    <text x="20" y="210" font-size="9" fill="#c62828">← Body</text>
+    <text x="120" y="210" font-size="9" fill="#1565c0">Lungs →</text>
+    <text x="200" y="210" font-size="9" fill="#1565c0">← Lungs</text>
+  </svg>`,
+
+  heartAnswer: `<svg viewBox="0 0 280 220" xmlns="http://www.w3.org/2000/svg" style="background:#fff5f5;border-radius:8px">
+    <ellipse cx="80" cy="80" rx="55" ry="65" fill="#ffcdd2" stroke="#e53935" stroke-width="1.5"/>
+    <ellipse cx="200" cy="80" rx="55" ry="65" fill="#b3e5fc" stroke="#1565c0" stroke-width="1.5"/>
+    <ellipse cx="80" cy="155" rx="55" ry="55" fill="#ef9a9a" stroke="#c62828" stroke-width="1.5"/>
+    <ellipse cx="200" cy="155" rx="55" ry="55" fill="#64b5f6" stroke="#0d47a1" stroke-width="1.5"/>
+    <line x1="140" y1="20" x2="140" y2="200" stroke="#333" stroke-width="2" stroke-dasharray="4,3"/>
+    <line x1="20" y1="118" x2="260" y2="118" stroke="#333" stroke-width="2" stroke-dasharray="4,3"/>
+    <text x="80" y="73" text-anchor="middle" font-size="8" fill="#b71c1c" font-weight="bold">A = Right Atrium</text>
+    <text x="80" y="85" text-anchor="middle" font-size="7" fill="#555">(deoxygenated blood in)</text>
+    <text x="200" y="73" text-anchor="middle" font-size="8" fill="#0d47a1" font-weight="bold">B = Left Atrium</text>
+    <text x="200" y="85" text-anchor="middle" font-size="7" fill="#555">(oxygenated blood in)</text>
+    <text x="80" y="151" text-anchor="middle" font-size="8" fill="#b71c1c" font-weight="bold">C = Right Ventricle</text>
+    <text x="80" y="162" text-anchor="middle" font-size="7" fill="#555">(pumps to lungs)</text>
+    <text x="200" y="151" text-anchor="middle" font-size="8" fill="#0d47a1" font-weight="bold">D = Left Ventricle</text>
+    <text x="200" y="162" text-anchor="middle" font-size="7" fill="#555">(pumps to body)</text>
+  </svg>`,
+
+  atom: `<svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="background:#f5f0ff;border-radius:8px">
+    <!-- nucleus -->
+    <circle cx="130" cy="110" r="22" fill="#ff7043" stroke="#bf360c" stroke-width="2"/>
+    <text x="130" y="114" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">Nucleus</text>
+    <!-- orbit 1 -->
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- orbit 2 -->
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(60 130 110)"/>
+    <!-- orbit 3 -->
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(120 130 110)"/>
+    <!-- electrons -->
+    <circle cx="210" cy="110" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <circle cx="90" cy="145" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <circle cx="90" cy="75" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <!-- labels -->
+    <text x="220" y="108" font-size="9" fill="#1565c0" font-weight="bold">A</text>
+    <text x="106" y="115" font-size="9" fill="#fff" font-weight="bold">B</text>
+    <text x="215" y="85" font-size="9" fill="#555" font-weight="bold">C</text>
+  </svg>`,
+
+  atomAnswer: `<svg viewBox="0 0 260 220" xmlns="http://www.w3.org/2000/svg" style="background:#f5f0ff;border-radius:8px">
+    <circle cx="130" cy="110" r="22" fill="#ff7043" stroke="#bf360c" stroke-width="2"/>
+    <text x="130" y="114" text-anchor="middle" font-size="9" fill="#fff" font-weight="bold">Nucleus</text>
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#7e57c2" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(60 130 110)"/>
+    <ellipse cx="130" cy="110" rx="80" ry="30" fill="none" stroke="#26a69a" stroke-width="1.5" stroke-dasharray="4,3" transform="rotate(120 130 110)"/>
+    <circle cx="210" cy="110" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <circle cx="90" cy="145" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <circle cx="90" cy="75" r="7" fill="#42a5f5" stroke="#1565c0" stroke-width="1.5"/>
+    <text x="220" y="107" font-size="8" fill="#1565c0" font-weight="bold">A = Electron</text>
+    <text x="108" y="125" font-size="8" fill="#fff" font-weight="bold">B = Nucleus</text>
+    <text x="155" y="68" font-size="8" fill="#555" font-weight="bold">C = Electron Shell / Orbit</text>
+    <text x="130" y="200" text-anchor="middle" font-size="8" fill="#555">Nucleus contains protons (+) and neutrons (0)</text>
+  </svg>`,
+
+  river: `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="background:#e8f5e9;border-radius:8px">
+    <!-- mountain top (source) -->
+    <polygon points="150,10 100,80 200,80" fill="#8d6e63" stroke="#5d4037" stroke-width="1.5"/>
+    <!-- upper course - fast, narrow -->
+    <path d="M150,78 Q140,110 148,140" stroke="#1e88e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- middle course - meanders start -->
+    <path d="M148,140 Q170,160 148,175 Q130,190 150,200" stroke="#1e88e5" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- lower/mouth - wide delta -->
+    <path d="M150,200 Q130,215 110,220" stroke="#1e88e5" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M150,200 Q165,212 180,220" stroke="#1e88e5" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <!-- sea -->
+    <rect x="60" y="215" width="180" height="5" fill="#1565c0" rx="2"/>
+    <!-- labels -->
+    <text x="165" y="85" font-size="9" fill="#555" font-weight="bold">A</text>
+    <text x="160" y="140" font-size="9" fill="#555" font-weight="bold">B</text>
+    <text x="178" y="178" font-size="9" fill="#555" font-weight="bold">C</text>
+    <text x="142" y="210" font-size="9" fill="#555" font-weight="bold">D</text>
+  </svg>`,
+
+  riverAnswer: `<svg viewBox="0 0 300 220" xmlns="http://www.w3.org/2000/svg" style="background:#e8f5e9;border-radius:8px">
+    <polygon points="150,10 100,80 200,80" fill="#8d6e63" stroke="#5d4037" stroke-width="1.5"/>
+    <path d="M150,78 Q140,110 148,140" stroke="#1e88e5" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M148,140 Q170,160 148,175 Q130,190 150,200" stroke="#1e88e5" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M150,200 Q130,215 110,220" stroke="#1e88e5" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M150,200 Q165,212 180,220" stroke="#1e88e5" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <rect x="60" y="215" width="180" height="5" fill="#1565c0" rx="2"/>
+    <text x="168" y="82" font-size="8" fill="#1b5e20" font-weight="bold">A = Source (upper course)</text>
+    <text x="162" y="138" font-size="8" fill="#1b5e20" font-weight="bold">B = Middle course</text>
+    <text x="180" y="175" font-size="8" fill="#1b5e20" font-weight="bold">C = Meander</text>
+    <text x="145" y="210" font-size="8" fill="#0d47a1" font-weight="bold">D = Delta/Mouth</text>
+  </svg>`
+};
+
+/* ── DATA ── */
+const SUBJECTS = [
+  { id:'maths',       name:'Mathematics',           icon:'📐', jc:true,  lc:true,  color:'#eaf3de' },
+  { id:'english',     name:'English',               icon:'📖', jc:true,  lc:true,  color:'#e6f1fb' },
+  { id:'irish',       name:'Irish',                 icon:'🍀', jc:true,  lc:true,  color:'#e1f5ee' },
+  { id:'history',     name:'History',               icon:'🏛️', jc:true,  lc:true,  color:'#faeeda' },
+  { id:'geography',   name:'Geography',             icon:'🌍', jc:true,  lc:true,  color:'#faece7' },
+  { id:'science',     name:'Science',               icon:'🔬', jc:true,  lc:false, color:'#eeedfe' },
+  { id:'biology',     name:'Biology',               icon:'🧬', jc:false, lc:true,  color:'#eaf3de' },
+  { id:'chemistry',   name:'Chemistry',             icon:'⚗️', jc:false, lc:true,  color:'#e6f1fb' },
+  { id:'physics',     name:'Physics',               icon:'⚡', jc:false, lc:true,  color:'#faeeda' },
+  { id:'business',    name:'Business',              icon:'💼', jc:true,  lc:true,  color:'#fbeaf0' },
+  { id:'french',      name:'French',                icon:'🥐', jc:true,  lc:true,  color:'#e1f5ee' },
+  { id:'spanish',     name:'Spanish',               icon:'💃', jc:true,  lc:true,  color:'#faece7' },
+  { id:'accounting',  name:'Accounting',            icon:'🧾', jc:false, lc:true,  color:'#e8f4ea' },
+  { id:'economics',   name:'Economics',             icon:'📊', jc:false, lc:true,  color:'#fef3e2' },
+  { id:'art',         name:'Art',                   icon:'🎨', jc:true,  lc:true,  color:'#fce4ec' },
+  { id:'music',       name:'Music',                 icon:'🎵', jc:true,  lc:true,  color:'#f3e5f5' },
+  { id:'technology',  name:'Technology',            icon:'🔧', jc:true,  lc:false, color:'#e3f2fd' },
+  { id:'homeec',      name:'Home Economics',        icon:'🏠', jc:true,  lc:true,  color:'#fff8e1' },
+  { id:'agscience',   name:'Agricultural Science',  icon:'🌾', jc:false, lc:true,  color:'#f1f8e9' },
+  { id:'classics',    name:'Classical Studies',     icon:'🏺', jc:false, lc:true,  color:'#fbe9e7' },
+  { id:'german',      name:'German',                icon:'🥨', jc:true,  lc:true,  color:'#efebe9' },
+  { id:'dcg',         name:'Design & Comm. Graphics', icon:'✏️', jc:true, lc:true,  color:'#e0f7fa' },
+];
+
+const DECKS = [
+  { id:'jc-maths-algebra',       subject:'maths',       level:'jc', name:'Algebra Fundamentals',          topic:'Algebra',         cards:12 },
+  { id:'jc-maths-geometry',      subject:'maths',       level:'jc', name:'Geometry & Trigonometry',       topic:'Geometry',        cards:10 },
+  { id:'jc-maths-stats',         subject:'maths',       level:'jc', name:'Statistics & Data',             topic:'Statistics',      cards:8  },
+  { id:'lc-maths-calculus',      subject:'maths',       level:'lc', name:'Differentiation & Calculus',    topic:'Calculus',        cards:16 },
+  { id:'lc-maths-stats',         subject:'maths',       level:'lc', name:'Statistics & Probability',      topic:'Statistics',      cards:10 },
+  { id:'lc-maths-sequences',     subject:'maths',       level:'lc', name:'Sequences & Series',            topic:'Series',          cards:8  },
+  { id:'jc-hist-ireland',        subject:'history',     level:'jc', name:'Ireland 1900–1922',             topic:'Irish History',   cards:14 },
+  { id:'jc-hist-world',          subject:'history',     level:'jc', name:'World War I & II',              topic:'World History',   cards:10 },
+  { id:'lc-hist-ireland',        subject:'history',     level:'lc', name:'The Irish Revolution',          topic:'Irish History',   cards:16 },
+  { id:'lc-hist-europe',         subject:'history',     level:'lc', name:'Europe 1920–1945',              topic:'European History',cards:12 },
+  { id:'lc-hist-usa',            subject:'history',     level:'lc', name:'USA & Civil Rights',            topic:'American History',cards:10 },
+  { id:'jc-geo-physical',        subject:'geography',   level:'jc', name:'Rocks, Rivers & Coasts',        topic:'Physical',        cards:12 },
+  { id:'jc-geo-human',           subject:'geography',   level:'jc', name:'Population & Settlement',       topic:'Human',           cards:10 },
+  { id:'lc-geo-physical',        subject:'geography',   level:'lc', name:'Plate Tectonics & Volcanoes',   topic:'Physical',        cards:14 },
+  { id:'lc-geo-human',           subject:'geography',   level:'lc', name:'Migration & Urban Development', topic:'Human',           cards:12 },
+  { id:'lc-geo-ireland',         subject:'geography',   level:'lc', name:'Ireland — Regions & Climate',   topic:'Regional',        cards:8  },
+  { id:'jc-sci-biology',         subject:'science',     level:'jc', name:'Cells & Living Things',         topic:'Biology',         cards:14 },
+  { id:'jc-sci-chemistry',       subject:'science',     level:'jc', name:'Atoms & the Periodic Table',    topic:'Chemistry',       cards:10 },
+  { id:'jc-sci-physics',         subject:'science',     level:'jc', name:'Forces, Energy & Motion',       topic:'Physics',         cards:10 },
+  { id:'lc-bio-genetics',        subject:'biology',     level:'lc', name:'Genetics & DNA',                topic:'Genetics',        cards:16 },
+  { id:'lc-bio-ecology',         subject:'biology',     level:'lc', name:'Ecology & the Environment',     topic:'Ecology',         cards:10 },
+  { id:'lc-bio-cells',           subject:'biology',     level:'lc', name:'Cell Biology & Enzymes',        topic:'Cell Biology',    cards:12 },
+  { id:'lc-chem-organic',        subject:'chemistry',   level:'lc', name:'Organic Chemistry',             topic:'Organic',         cards:14 },
+  { id:'lc-chem-reactions',      subject:'chemistry',   level:'lc', name:'Rates of Reaction',             topic:'Reactions',       cards:10 },
+  { id:'lc-chem-periodic',       subject:'chemistry',   level:'lc', name:'Periodic Table & Bonding',      topic:'Bonding',         cards:10 },
+  { id:'lc-phys-mechanics',      subject:'physics',     level:'lc', name:'Mechanics & Gravity',           topic:'Mechanics',       cards:14 },
+  { id:'lc-phys-waves',          subject:'physics',     level:'lc', name:'Waves, Sound & Light',          topic:'Waves',           cards:12 },
+  { id:'lc-phys-electricity',    subject:'physics',     level:'lc', name:'Electricity & Circuits',        topic:'Electricity',     cards:10 },
+  { id:'jc-bus-enterprise',      subject:'business',    level:'jc', name:'Enterprise & Ownership',        topic:'Enterprise',      cards:10 },
+  { id:'lc-bus-management',      subject:'business',    level:'lc', name:'Management & Leadership',       topic:'Management',      cards:12 },
+  { id:'jc-eng-fiction',         subject:'english',     level:'jc', name:'Short Stories & Fiction',       topic:'Fiction',         cards:8  },
+  { id:'lc-eng-poetry',          subject:'english',     level:'lc', name:'Poetry — Key Irish Poets',      topic:'Poetry',          cards:14 },
+  { id:'lc-eng-drama',           subject:'english',     level:'lc', name:'Drama & Shakespeare',           topic:'Drama',           cards:8  },
+  { id:'jc-french-vocab',        subject:'french',      level:'jc', name:'Essential Vocabulary',          topic:'Vocabulary',      cards:12 },
+  { id:'lc-french-grammar',      subject:'french',      level:'lc', name:'Grammar & Tenses',              topic:'Grammar',         cards:12 },
+  { id:'jc-spanish-vocab',       subject:'spanish',     level:'jc', name:'Essential Vocabulary',          topic:'Vocabulary',      cards:12 },
+  { id:'jc-irish-vocab',         subject:'irish',       level:'jc', name:'Vocabulary & Phrases',          topic:'Vocabulary',      cards:12 },
+  { id:'lc-irish-poetry',        subject:'irish',       level:'lc', name:'Filíocht — Key Poems',          topic:'Poetry',          cards:10 },
+  { id:'lc-accounting-basics',   subject:'accounting',  level:'lc', name:'Bookkeeping & Accounts',        topic:'Bookkeeping',     cards:10 },
+  { id:'lc-accounting-analysis', subject:'accounting',  level:'lc', name:'Final Accounts & Ratios',       topic:'Analysis',        cards:10 },
+  { id:'lc-econ-micro',          subject:'economics',   level:'lc', name:'Microeconomics',                topic:'Micro',           cards:12 },
+  { id:'lc-econ-macro',          subject:'economics',   level:'lc', name:'Macroeconomics',                topic:'Macro',           cards:10 },
+  { id:'jc-art-history',         subject:'art',         level:'jc', name:'Art History & Movements',       topic:'Art History',     cards:10 },
+  { id:'lc-art-history',         subject:'art',         level:'lc', name:'Irish & European Art',          topic:'Art History',     cards:10 },
+  { id:'jc-music-theory',        subject:'music',       level:'jc', name:'Music Theory Basics',           topic:'Theory',          cards:10 },
+  { id:'lc-music-theory',        subject:'music',       level:'lc', name:'Set Works & Composers',         topic:'Theory',          cards:10 },
+  { id:'jc-tech-materials',      subject:'technology',  level:'jc', name:'Materials & Processes',         topic:'Materials',       cards:10 },
+  { id:'jc-homeec-nutrition',    subject:'homeec',      level:'jc', name:'Nutrition & Food Science',      topic:'Nutrition',       cards:10 },
+  { id:'lc-homeec-nutrition',    subject:'homeec',      level:'lc', name:'Nutrition & Dietetics',         topic:'Nutrition',       cards:10 },
+  { id:'lc-agsc-plants',         subject:'agscience',   level:'lc', name:'Soil & Plant Science',          topic:'Plants',          cards:10 },
+  { id:'lc-agsc-animals',        subject:'agscience',   level:'lc', name:'Animal Science & Genetics',     topic:'Animals',         cards:10 },
+  { id:'lc-classics-rome',       subject:'classics',    level:'lc', name:'Rome — Society & Politics',     topic:'Roman',           cards:10 },
+  { id:'lc-classics-greece',     subject:'classics',    level:'lc', name:'Greece — Culture & Myth',       topic:'Greek',           cards:10 },
+  { id:'jc-german-vocab',        subject:'german',      level:'jc', name:'Essential Vocabulary',          topic:'Vocabulary',      cards:10 },
+  { id:'lc-german-grammar',      subject:'german',      level:'lc', name:'Grammar & Tenses',              topic:'Grammar',         cards:10 },
+  { id:'jc-dcg-drawing',         subject:'dcg',         level:'jc', name:'Plane & Solid Geometry',        topic:'Drawing',         cards:10 },
+  { id:'lc-dcg-cad',             subject:'dcg',         level:'lc', name:'CAD & 3D Geometry',             topic:'CAD',             cards:10 },
+];
+
+const CARDS = {
+  'jc-hist-ireland': [
+    { q:'What was the Easter Rising and when?', a:'A rebellion on Easter Monday, 24 April 1916, by Irish republicans trying to end British rule. Centred in Dublin, it was crushed within a week.', src:'JC History' },
+    { q:'Who led the Easter Rising?', a:'Patrick Pearse (military commander) and James Connolly. Both were executed by firing squad in May 1916 along with 13 others.', src:'JC History' },
+    { q:'What was the Proclamation of the Irish Republic?', a:'Read by Pearse outside the GPO on Easter Monday 1916. It declared Ireland an independent republic with equal rights for all citizens.', src:'JC History' },
+    { q:'Why did executions after 1916 change public opinion?', a:'Initially Dubliners opposed the Rising. Executing 15 leaders turned the public in favour of independence and boosted Sinn Féin.', src:'JC History' },
+    { q:'What was the War of Independence (1919–1921)?', a:'A guerrilla war by the IRA under Michael Collins against British forces, ending in the Anglo-Irish Treaty of 1921.', src:'JC History' },
+    { q:'Who were the Black and Tans?', a:'British auxiliary forces recruited in 1920 who used brutal reprisals against civilians, increasing support for the IRA.', src:'JC History' },
+    { q:'What happened on Bloody Sunday 1920?', a:'Collins\' agents killed 14 British intelligence officers. That afternoon, British forces shot 14 civilians at Croke Park.', src:'JC History' },
+    { q:'What did the Anglo-Irish Treaty (1921) establish?', a:'The Irish Free State as a dominion within the British Empire. TDs had to swear an oath of allegiance; Northern Ireland could opt out.', src:'JC History' },
+    { q:'What caused the Irish Civil War (1922–1923)?', a:'A split between pro-Treaty (Free State) and anti-Treaty (de Valera\'s side) republicans over the Treaty terms. The pro-Treaty side won.', src:'JC History' },
+    { q:'What was the 1918 General Election result?', a:'Sinn Féin won 73 seats, refused to go to Westminster, and set up Dáil Éireann in January 1919.', src:'JC History' },
+    { q:'What role did Michael Collins play?', a:'Organised IRA intelligence and guerrilla tactics. Negotiated the Anglo-Irish Treaty. Killed in an ambush at Béal na Bláth in August 1922.', src:'JC History' },
+    { q:'What was Cumann na mBan?', a:'An Irish republican women\'s organisation (founded 1914) that supported the IRA through intelligence, medical aid, and communications.', src:'JC History' },
+    { q:'What is the significance of the GPO in 1916?', a:'The General Post Office on O\'Connell Street was the Easter Rising headquarters. The Proclamation was read from its steps.', src:'JC History' },
+    { q:'What were the main terms of the Anglo-Irish Treaty?', a:'Ireland became a Free State (not a republic), an oath of allegiance to the Crown was required, and Northern Ireland could remain separate.', src:'JC History' },
+  ],
+
+  'lc-hist-ireland': [
+    { q:'Why was the 1916 Rising significant for nationalism?', a:'Although a military failure, the execution of leaders turned public opinion, transforming 1916 into the founding myth of the Irish state.', src:'LC History' },
+    { q:'What was the Boundary Commission?', a:'Set up under the Treaty to adjust the NI border. It ultimately changed nothing, disappointing nationalists.', src:'LC History' },
+    { q:'What was the 1937 Constitution?', a:'Drafted by de Valera — claimed sovereignty over 32 counties, gave a special position to the Catholic Church, and made Ireland a republic in all but name.', src:'LC History' },
+    { q:'When did Ireland officially become a Republic?', a:'1 April 1949, when the Republic of Ireland Act cut all remaining ties with the British Commonwealth.', src:'LC History' },
+    { q:'What was significant about the 1932 election?', a:'De Valera\'s Fianna Fáil won power — the first peaceful transfer of power in Irish democracy, ending Cumann na nGaedheal\'s dominance.', src:'LC History' },
+    { q:'What was the Economic War (1932–1938)?', a:'A trade dispute after de Valera withheld land annuities to Britain. Both sides imposed tariffs; ended with the 1938 Anglo-Irish Agreements.', src:'LC History' },
+    { q:'What was Ireland\'s WWII policy?', a:'Declared neutral ("The Emergency") under de Valera. Tens of thousands of Irish citizens still volunteered individually with Allied forces.', src:'LC History' },
+    { q:'What was the First Programme for Economic Expansion (1958)?', a:'T.K. Whitaker\'s plan that shifted Ireland from protectionism to attracting foreign investment, launching rapid economic growth in the 1960s.', src:'LC History' },
+    { q:'Who was Seán Lemass?', a:'Taoiseach 1959–1966. Modernised the economy, sought North-South dialogue meeting PM Terence O\'Neill in 1965, and oversaw the "economic miracle."', src:'LC History' },
+    { q:'What caused the Troubles in Northern Ireland?', a:'Conflict between unionist/loyalist and nationalist/republican communities, rooted in partition, discrimination, the civil rights movement, and violence from the late 1960s.', src:'LC History' },
+    { q:'What was Bloody Sunday 1972?', a:'British paratroopers shot 28 unarmed civil rights protesters in Derry, killing 14. The 2010 Saville Inquiry called the killings unjustified.', src:'LC History' },
+    { q:'What was the Good Friday Agreement (1998)?', a:'A peace agreement ending most of the Troubles: power-sharing assembly in NI, cross-border bodies, and the consent principle. Approved by referendum North and South.', src:'LC History' },
+    { q:'What was the Arms Crisis of 1970?', a:'Ministers Haughey and Blaney were dismissed and charged with illegally importing arms for Northern nationalists. Both were acquitted but it caused a major political crisis.', src:'LC History' },
+    { q:'What was the Blueshirt movement?', a:'A right-wing movement led by Eoin O\'Duffy in the 1930s. It merged with Cumann na nGaedheal to form Fine Gael in 1933.', src:'LC History' },
+    { q:'What were de Valera\'s main 1930s achievements?', a:'Abolished the oath of allegiance, withheld land annuities, wrote the 1937 Constitution, and secured the Treaty Ports — all asserting Irish sovereignty.', src:'LC History' },
+    { q:'What was significant about the 1916 Proclamation\'s language?', a:'Addressed "Irishmen and Irishwomen," guaranteed equal rights regardless of religion — radical and inclusive for its time.', src:'LC History' },
+  ],
+
+  'jc-hist-world': [
+    { q:'What started World War I?', a:'The assassination of Archduke Franz Ferdinand of Austria-Hungary in Sarajevo on 28 June 1914 triggered a chain of alliances into war.', src:'JC History' },
+    { q:'What were the two alliance systems in WWI?', a:'The Triple Entente (France, Russia, Britain) vs the Triple Alliance/Central Powers (Germany, Austria-Hungary, Ottoman Empire).', src:'JC History' },
+    { q:'What was trench warfare?', a:'A type of combat in WWI where soldiers fought from deep defensive trenches, leading to years of stalemate on the Western Front.', src:'JC History' },
+    { q:'When did WWI end and what treaty followed?', a:'WWI ended 11 November 1918. The Treaty of Versailles (1919) blamed Germany and imposed heavy reparations.', src:'JC History' },
+    { q:'How did Hitler rise to power?', a:'He exploited the economic crisis of the Great Depression, strong nationalism, and anti-communist fear to become Chancellor in 1933 and Führer in 1934.', src:'JC History' },
+    { q:'What was the Holocaust?', a:'The systematic murder of six million Jews and millions of others by the Nazi regime during WWII, carried out in concentration and extermination camps.', src:'JC History' },
+    { q:'What was D-Day?', a:'6 June 1944 — Allied forces landed on beaches in Normandy, France, opening a Western Front and beginning the liberation of Western Europe.', src:'JC History' },
+    { q:'When and how did WWII end?', a:'In Europe: Germany surrendered 8 May 1945 (VE Day). In the Pacific: Japan surrendered 15 August 1945 after atomic bombs on Hiroshima and Nagasaki.', src:'JC History' },
+    { q:'What was the League of Nations?', a:'An international peacekeeping organisation set up after WWI. It failed to prevent WWII due to lack of US membership and weak enforcement powers.', src:'JC History' },
+    { q:'Who was Adolf Hitler?', a:'Leader of the Nazi Party who became German dictator in 1934. His aggressive expansionism and racial ideology led directly to WWII and the Holocaust.', src:'JC History' },
+  ],
+
+  'lc-hist-europe': [
+    { q:'What was the Weimar Republic?', a:'Germany\'s democratic government 1919–1933. Plagued by economic crises and political instability, it was eventually replaced by Hitler\'s Nazi dictatorship.', src:'LC History' },
+    { q:'What caused the Great Depression?', a:'The 1929 Wall Street Crash triggered bank failures, mass unemployment, and economic collapse across Europe and America through the 1930s.', src:'LC History' },
+    { q:'What was fascism?', a:'A far-right ideology emphasising extreme nationalism, a strong leader, state control over individuals, and rejection of communism and democracy. Emerged in Italy (Mussolini) and Germany (Hitler).', src:'LC History' },
+    { q:'What was the policy of appeasement?', a:'Britain and France\'s strategy of making concessions to Hitler in the 1930s (e.g. Munich Agreement 1938) to avoid war — it failed and emboldened him.', src:'LC History' },
+    { q:'What was Operation Barbarossa?', a:'Hitler\'s invasion of the Soviet Union in June 1941. Initially successful, it ultimately failed and opened a catastrophic eastern front for Germany.', src:'LC History' },
+    { q:'What was the Marshall Plan?', a:'US economic aid ($13 billion) given to rebuild Western European economies after WWII (1948–1952), also designed to prevent the spread of communism.', src:'LC History' },
+    { q:'What was the Cold War?', a:'A period of political tension (not direct military conflict) between the USA and Soviet Union from c.1947 to 1991, dividing Europe into NATO and Warsaw Pact blocs.', src:'LC History' },
+    { q:'What was Mussolini\'s Italy?', a:'Benito Mussolini established a fascist dictatorship in Italy from 1922. Ally of Hitler, he was overthrown in 1943 after Allied invasion.', src:'LC History' },
+    { q:'What were the Nuremberg Laws (1935)?', a:'Nazi laws that stripped German Jews of citizenship and banned marriage between Jews and non-Jews — a key step in the legal persecution of Jews.', src:'LC History' },
+    { q:'What was the Berlin Wall?', a:'Built in 1961, it physically divided East and West Berlin, becoming the symbol of the Iron Curtain. It fell in November 1989, signalling the end of the Cold War.', src:'LC History' },
+    { q:'What was Stalin\'s USSR?', a:'Joseph Stalin ruled the Soviet Union from the mid-1920s to 1953 through a totalitarian dictatorship, collectivisation of farms, and terror — millions died in purges and famines.', src:'LC History' },
+    { q:'What was NATO?', a:'The North Atlantic Treaty Organisation, formed in 1949. A military alliance of Western nations with mutual defence obligations — a direct response to Soviet expansion.', src:'LC History' },
+  ],
+
+  'lc-hist-usa': [
+    { q:'What was the New Deal?', a:'Roosevelt\'s programme of relief, recovery, and reform in response to the Great Depression (1933–1939) — expanded the federal government\'s role in the economy.', src:'LC History' },
+    { q:'Who was Martin Luther King Jr?', a:'Baptist minister who led the US civil rights movement using nonviolent protest. Key speeches include "I Have a Dream" (1963). Assassinated in 1968.', src:'LC History' },
+    { q:'What was the Montgomery Bus Boycott (1955–56)?', a:'A protest where African Americans refused to use segregated buses in Montgomery, Alabama, for over a year. Led by MLK, it ended in desegregation.', src:'LC History' },
+    { q:'What was the Civil Rights Act (1964)?', a:'US federal law that banned discrimination based on race, colour, religion, or national origin in employment and public places.', src:'LC History' },
+    { q:'What was the Vietnam War?', a:'A conflict (1955–1975) between communist North Vietnam and US-backed South Vietnam. US military involvement ended in 1973; South Vietnam fell in 1975.', src:'LC History' },
+    { q:'What was the Ku Klux Klan?', a:'A white supremacist organisation that used violence and terror against African Americans and civil rights activists, particularly in the American South.', src:'LC History' },
+    { q:'What was the 1963 March on Washington?', a:'A massive civil rights demonstration of ~250,000 people in Washington D.C., where MLK delivered his "I Have a Dream" speech, calling for racial equality.', src:'LC History' },
+    { q:'What was Brown v. Board of Education (1954)?', a:'A US Supreme Court ruling that declared racial segregation in public schools unconstitutional — a landmark victory for the civil rights movement.', src:'LC History' },
+    { q:'Who was Rosa Parks?', a:'In 1955, she refused to give up her bus seat to a white passenger in Montgomery, Alabama — her arrest triggered the Montgomery Bus Boycott.', src:'LC History' },
+    { q:'What was the Cold War arms race?', a:'The USA and USSR\'s competition to build larger nuclear arsenals after WWII, creating the doctrine of Mutually Assured Destruction (MAD) which deterred direct conflict.', src:'LC History' },
+  ],
+
+  'lc-geo-physical': [
+    { q:'What is a tectonic plate?', a:'A large rigid segment of Earth\'s lithosphere. Plates move slowly over the semi-molten asthenosphere, causing earthquakes, volcanoes, and mountain building.', src:'LC Geography' },
+    { q:'Constructive vs destructive plate boundaries?', a:'Constructive: plates move apart, magma fills the gap (Mid-Atlantic Ridge). Destructive: oceanic plate subducts under continental plate, creating volcanoes and trenches.', src:'LC Geography', img:'volcano', ansImg:'volcanoAnswer', imgLabel:'Identify A–E on this volcano diagram.' },
+    { q:'What causes an earthquake?', a:'Sudden energy release when plates grind past each other at a fault. The underground origin = focus; the surface point above = epicentre.', src:'LC Geography' },
+    { q:'What is a fold mountain? Give examples.', a:'Mountains formed when two continental plates collide, buckling rock upward. Examples: Alps (Africa/Eurasia), Himalayas (India/Eurasia).', src:'LC Geography' },
+    { q:'Name the three rock types and how each forms.', a:'Igneous (cooled magma), Sedimentary (compressed sediment layers), Metamorphic (existing rocks changed by heat/pressure).', src:'LC Geography' },
+    { q:'What are three processes of river erosion?', a:'Hydraulic action (water pressure loosens rock), abrasion (sediment scrapes the bed), solution (acidic water dissolves limestone).', src:'LC Geography', img:'river', ansImg:'riverAnswer', imgLabel:'Label A–D on this river diagram.' },
+    { q:'How does an ox-bow lake form?', a:'Rivers erode outer banks of meanders; over time the neck narrows. When flooded, the neck is cut off, leaving an isolated loop — an ox-bow lake.', src:'LC Geography' },
+    { q:'What is glacial erosion? Name two landforms.', a:'Erosion by moving ice through plucking and abrasion. Creates U-shaped valleys and corries (armchair-shaped hollows on mountainsides).', src:'LC Geography' },
+    { q:'What is karst scenery? Where in Ireland?', a:'Landscape formed when acidic rainwater dissolves limestone. Features: limestone pavements, caves, turloughs. The Burren, Co. Clare, is Ireland\'s finest example.', src:'LC Geography' },
+    { q:'What is longshore drift?', a:'Waves hit shore at an angle, moving sand in a zigzag. Creates spits (ridges extending from a headland), bars, and tombolos.', src:'LC Geography' },
+    { q:'What is a drumlin? Where in Ireland?', a:'An oval-shaped hill of glacial till. Ireland\'s "basket of eggs" topography found in counties Cavan, Monaghan, and Down.', src:'LC Geography' },
+    { q:'Chemical vs mechanical weathering?', a:'Chemical: rock altered by reactions (carbonation, oxidation). Mechanical: rock broken physically without chemical change (freeze-thaw).', src:'LC Geography' },
+    { q:'What is the Richter Scale?', a:'Measures ground motion on a logarithmic scale — each point is 10x stronger. The Moment Magnitude Scale is now used for large earthquakes.', src:'LC Geography' },
+    { q:'Causes and effects of a volcanic eruption?', a:'Cause: magma forced up at plate boundaries or hotspots. Effects: lava, ash, lahars, pyroclastic flows. Long-term: fertile soil.', src:'LC Geography' },
+  ],
+
+  'jc-geo-physical': [
+    { q:'Name the three rock types.', a:'Igneous (cooled magma), Sedimentary (compressed sediment), Metamorphic (changed by heat/pressure). Example: granite, limestone, marble.', src:'JC Geography' },
+    { q:'Difference between weathering and erosion?', a:'Weathering: rock breaks down in place. Erosion: broken material is picked up and transported by rivers, glaciers, or waves.', src:'JC Geography' },
+    { q:'Name the four layers of the Earth.', a:'Crust (thin outer solid), Mantle (thick semi-molten), Outer Core (liquid iron/nickel), Inner Core (solid iron/nickel).', src:'JC Geography' },
+    { q:'What is a river\'s source, tributary, and mouth?', a:'Source: where the river starts. Tributary: a smaller river joining the main one. Mouth: where the river meets the sea.', src:'JC Geography', img:'river', ansImg:'riverAnswer', imgLabel:'Label A–D on this river diagram.' },
+    { q:'What does a map scale of 1:50,000 mean?', a:'1 cm on the map = 500 m in reality. On an OS map: 2 cm = 1 km. Shows roads, field boundaries, and contour lines.', src:'JC Geography' },
+    { q:'What causes coastal erosion? Name two landforms.', a:'Waves erode via hydraulic action, abrasion, and solution. Creates sea caves (eroded into headlands) and sea stacks (collapsed arch pillars).', src:'JC Geography' },
+    { q:'What landforms does a glacier create?', a:'U-shaped valleys (wide, flat-bottomed), corries (armchair hollows on mountainsides), arêtes (sharp ridges), and glacial lakes.', src:'JC Geography' },
+    { q:'What is the greenhouse effect?', a:'Greenhouse gases (CO₂, methane) trap heat in the atmosphere. Human burning of fossil fuels is enhancing it, causing global warming.', src:'JC Geography' },
+    { q:'What is a delta?', a:'A fan-shaped deposit at a river\'s mouth where it slows and drops sediment. Example: the Nile Delta, Egypt.', src:'JC Geography' },
+    { q:'What are contour lines?', a:'Lines on a map joining points of equal elevation. Close together = steep slope; far apart = gentle slope.', src:'JC Geography' },
+    { q:'What is afforestation?', a:'Planting trees on previously unforested land. In Ireland, Coillte manages national forests. Benefits: absorbs CO₂, prevents erosion, creates habitat.', src:'JC Geography' },
+    { q:'Climate vs weather?', a:'Weather: short-term atmospheric conditions at a specific time. Climate: average weather of a region over 30+ years (e.g. Ireland has a temperate oceanic climate).', src:'JC Geography' },
+  ],
+
+  'jc-geo-human': [
+    { q:'What is population density?', a:'The number of people per square kilometre. High density in cities; low density in remote rural areas.', src:'JC Geography' },
+    { q:'What is urbanisation?', a:'The process by which more people move from rural areas to cities. Driven by better jobs, services, and education in urban areas.', src:'JC Geography' },
+    { q:'What is emigration and immigration?', a:'Emigration: leaving your country to live elsewhere. Immigration: arriving in a new country to live. Ireland had mass emigration in the Famine era; net immigration from the 1990s.', src:'JC Geography' },
+    { q:'What is a push and pull factor in migration?', a:'Push: reasons that drive people away (poverty, war, famine). Pull: reasons that attract people to a new place (jobs, safety, education).', src:'JC Geography' },
+    { q:'What is a Greenfield vs Brownfield site?', a:'Greenfield: undeveloped land on the edge of a city. Brownfield: previously used industrial land within a city — cheaper and more sustainable to redevelop.', src:'JC Geography' },
+    { q:'What is counter-urbanisation?', a:'People moving from cities to rural areas or suburbs, often enabled by cars and better transport links.', src:'JC Geography' },
+    { q:'What are the main types of settlement pattern?', a:'Nucleated (clustered around a centre), Linear (along a road or river), and Dispersed (scattered farmhouses spread over an area).', src:'JC Geography' },
+    { q:'What is a commuter belt?', a:'The ring of towns and suburbs around a city whose residents commute to work in the city. In Ireland, extends far around Dublin.', src:'JC Geography' },
+    { q:'What causes traffic congestion in cities?', a:'Too many cars, inadequate public transport, poor road design, and peak-hour commuting. Solutions include park-and-ride, cycle lanes, and tolls.', src:'JC Geography' },
+    { q:'What is sustainable development?', a:'Meeting the needs of the present without compromising the ability of future generations to meet their needs. Balances economic growth, social equity, and environmental protection.', src:'JC Geography' },
+  ],
+
+  'lc-geo-human': [
+    { q:'What is the demographic transition model?', a:'A model showing how birth and death rates change as countries develop — from high birth/death rates to low birth/death rates over four stages.', src:'LC Geography' },
+    { q:'What is urban sprawl?', a:'The uncontrolled spread of cities into surrounding rural land, creating low-density suburbs. Causes traffic congestion, loss of farmland, and high infrastructure costs.', src:'LC Geography' },
+    { q:'What is gentrification?', a:'The process where wealthier residents move into a poorer urban area, renovating property, raising prices, and often displacing original low-income residents.', src:'LC Geography' },
+    { q:'What is a primate city?', a:'A city that is disproportionately large compared to the next biggest city in the country. Dublin is Ireland\'s primate city.', src:'LC Geography' },
+    { q:'What are the causes of rural depopulation?', a:'Young people leave for cities in search of jobs, education, and services. Mechanisation of farming reduces agricultural employment.', src:'LC Geography' },
+    { q:'What is the Helmut Schmidt model (EU migrations)?', a:'A model explaining that EU migrants move for economic reasons (jobs, wages) within the common labour market — often from east to west.', src:'LC Geography' },
+    { q:'What is a refugee vs an asylum seeker?', a:'Refugee: officially recognised as fleeing persecution/war. Asylum seeker: someone who has applied for refugee status but whose case is still being processed.', src:'LC Geography' },
+    { q:'What is the rural-urban fringe?', a:'The transitional zone between the built-up city and the countryside, where residential development, retail parks, and agricultural land mix.', src:'LC Geography' },
+    { q:'What is a global city?', a:'A city that functions as a major node in the global economic network — e.g. London, New York, Tokyo. Home to multinational HQs, financial markets, and global media.', src:'LC Geography' },
+    { q:'What are the effects of rapid urbanisation in developing countries?', a:'Overcrowding, shanty towns/informal settlements, poor sanitation, traffic congestion, high unemployment, and strained public services.', src:'LC Geography' },
+    { q:'What is chain migration?', a:'Migration where earlier migrants encourage family or community members to follow the same route — creates immigrant communities in specific cities.', src:'LC Geography' },
+    { q:'What is the North-South divide?', a:'The global economic gap between wealthier developed countries (mostly in the Global North) and poorer developing nations (mostly in the Global South).', src:'LC Geography' },
+  ],
+
+  'lc-geo-ireland': [
+    { q:'What type of climate does Ireland have?', a:'A temperate oceanic climate — mild, wet winters and cool summers. Influenced by the warm North Atlantic Drift current.', src:'LC Geography' },
+    { q:'What are the main physical regions of Ireland?', a:'Central Lowland, Western Highlands, Eastern Lowlands, Southern Hills, and Northern Ireland\'s Antrim Plateau.', src:'LC Geography' },
+    { q:'Why is the West of Ireland sparsely populated?', a:'Poor soil, mountainous terrain, history of emigration, and fewer economic opportunities compared to the east coast.', src:'LC Geography' },
+    { q:'What are Ireland\'s main rivers?', a:'The Shannon (longest — 360 km), the Liffey (Dublin), the Lee (Cork), the Suir, Barrow, and Nore (the Three Sisters).', src:'LC Geography' },
+    { q:'What is the Gateway/Hub policy?', a:'An Irish planning strategy designating certain large towns as growth centres (Gateways) and smaller towns as Hubs to spread development beyond Dublin.', src:'LC Geography' },
+    { q:'Why is the Dublin region dominant economically?', a:'It contains 40% of the population, most multinational HQs, the main port and airport, and the majority of government and financial services.', src:'LC Geography' },
+    { q:'What are the main farming types in Ireland?', a:'Cattle/dairy (mainly Munster), beef cattle (Connacht/midlands), sheep (upland west), tillage/arable (east and south-east).', src:'LC Geography' },
+    { q:'What is the National Spatial Strategy?', a:'A planning framework designed to achieve balanced regional development in Ireland by directing investment away from Dublin to other regions.', src:'LC Geography' },
+  ],
+
+  'jc-sci-biology': [
+    { q:'What is a cell?', a:'The basic unit of life. All living things are made of cells, which carry out all life functions including reproduction, growth, and energy release.', src:'JC Science', img:'plantCell', ansImg:'plantCellAnswer', imgLabel:'Identify A–E on this plant cell.' },
+    { q:'Plant cell vs animal cell — key differences?', a:'Plant cells have a cell wall, large vacuole, and chloroplasts. Animal cells have none of these but may have small vacuoles.', src:'JC Science' },
+    { q:'What is photosynthesis? Write the equation.', a:'Green plants use sunlight, water, and CO₂ to make glucose and oxygen. 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂. Occurs in chloroplasts.', src:'JC Science' },
+    { q:'What do mitochondria do?', a:'Carry out aerobic respiration — converting glucose and oxygen into energy (ATP). Known as the "powerhouse of the cell."', src:'JC Science' },
+    { q:'What is osmosis?', a:'Movement of water from high water concentration to low concentration across a semi-permeable membrane. Passive — requires no energy.', src:'JC Science' },
+    { q:'What are enzymes and what do they do in digestion?', a:'Biological catalysts that speed up digestion. Amylase breaks down starch; pepsin breaks down protein; lipase breaks down fats.', src:'JC Science' },
+    { q:'Aerobic vs anaerobic respiration?', a:'Aerobic (with O₂): glucose → CO₂ + H₂O + lots of energy. Anaerobic (no O₂): glucose → lactic acid (animals) or ethanol + CO₂ (yeast), little energy.', src:'JC Science' },
+    { q:'What is the heart\'s function?', a:'A muscular double pump. Right side pumps deoxygenated blood to the lungs; left side pumps oxygenated blood to the body.', src:'JC Science', img:'heart', ansImg:'heartAnswer', imgLabel:'Label the four chambers A–D.' },
+    { q:'Arteries vs veins?', a:'Arteries: carry blood away from heart, high pressure, thick walls. Veins: carry blood to heart, low pressure, have valves to prevent backflow.', src:'JC Science' },
+    { q:'What is natural selection?', a:'Darwin\'s mechanism of evolution. Organisms with better-suited traits survive and reproduce more, passing those traits to offspring — "survival of the fittest."', src:'JC Science' },
+    { q:'What is DNA?', a:'Deoxyribonucleic acid — a double helix in the nucleus carrying genetic information. Bases: A pairs with T, G pairs with C.', src:'JC Science' },
+    { q:'What are the four food groups?', a:'Carbohydrates (energy), proteins (growth/repair), fats (energy storage, insulation), vitamins and minerals (body regulation, immunity).', src:'JC Science' },
+    { q:'What is the circulatory system?', a:'Heart, arteries, veins, and capillaries working together to deliver oxygen and nutrients to cells and remove waste products.', src:'JC Science' },
+    { q:'What is the function of the nucleus?', a:'Controls cell activities; contains DNA which directs all protein synthesis and carries genetic information.', src:'JC Science' },
+  ],
+
+  'jc-sci-chemistry': [
+    { q:'What is an atom?', a:'The smallest particle of an element that retains the chemical properties of that element. Made of protons, neutrons (nucleus), and electrons.', src:'JC Science', img:'atom', ansImg:'atomAnswer', imgLabel:'Label A, B, and C on this atom diagram.' },
+    { q:'What are protons, neutrons, and electrons?', a:'Protons: positive charge (in nucleus). Neutrons: no charge (in nucleus). Electrons: negative charge (orbit the nucleus in shells).', src:'JC Science' },
+    { q:'What is the Periodic Table?', a:'A table arranging all known elements by atomic number. Elements in the same group (column) have similar chemical properties.', src:'JC Science' },
+    { q:'What is an element vs a compound?', a:'Element: pure substance made of one type of atom (e.g. O₂). Compound: two or more elements chemically joined (e.g. H₂O, NaCl).', src:'JC Science' },
+    { q:'What is a chemical reaction?', a:'A process where reactants are converted into products with different properties. New substances are formed; bonds are broken and made.', src:'JC Science' },
+    { q:'What is pH and what does it measure?', a:'pH measures acidity/alkalinity on a 0–14 scale. pH 7 = neutral; below 7 = acidic; above 7 = alkaline (basic).', src:'JC Science' },
+    { q:'What is neutralisation?', a:'A reaction between an acid and a base to produce a salt and water. E.g. HCl + NaOH → NaCl + H₂O.', src:'JC Science' },
+    { q:'What are metals and non-metals?', a:'Metals: good conductors, shiny, malleable (left of Periodic Table). Non-metals: poor conductors, brittle, dull (right of Periodic Table).', src:'JC Science' },
+    { q:'What is the difference between a physical and chemical change?', a:'Physical change: no new substance formed (melting, dissolving). Chemical change: new substance formed, usually irreversible (burning, rusting).', src:'JC Science' },
+    { q:'What is the atomic number?', a:'The number of protons in an atom\'s nucleus. It identifies the element. E.g. hydrogen = 1, carbon = 6, oxygen = 8.', src:'JC Science' },
+  ],
+
+  'jc-sci-physics': [
+    { q:'What is Newton\'s First Law?', a:'An object stays at rest or moves in a straight line at constant speed unless a net force acts on it (inertia).', src:'JC Science' },
+    { q:'What is the difference between speed and velocity?', a:'Speed: distance per unit time (scalar). Velocity: speed in a specific direction (vector). 60 km/h is a speed; 60 km/h north is a velocity.', src:'JC Science' },
+    { q:'What is acceleration?', a:'The rate of change of velocity. a = (v-u)/t. Units: m/s². Can be a speeding up, slowing down (deceleration), or change of direction.', src:'JC Science' },
+    { q:'What is friction?', a:'A force that opposes motion between two surfaces in contact. Useful (braking, walking) but also wasteful (generates heat in engines).', src:'JC Science' },
+    { q:'What is the law of conservation of energy?', a:'Energy cannot be created or destroyed — only converted from one form to another. Total energy in a closed system remains constant.', src:'JC Science' },
+    { q:'What is the difference between heat and temperature?', a:'Temperature: measure of average kinetic energy of particles (°C). Heat: the total thermal energy transferred between objects (Joules).', src:'JC Science' },
+    { q:'What is electricity? What is the unit of current?', a:'Electricity is the flow of electrons through a conductor. Current is measured in Amperes (A); voltage in Volts (V); resistance in Ohms (Ω).', src:'JC Science' },
+    { q:'What is Ohm\'s Law?', a:'V = IR. Voltage = Current × Resistance. If resistance doubles, current halves (at constant voltage).', src:'JC Science' },
+    { q:'What is the difference between series and parallel circuits?', a:'Series: components in a single loop — same current, voltages add. Parallel: components in separate branches — same voltage, currents add.', src:'JC Science' },
+    { q:'What is density?', a:'Mass per unit volume: ρ = m/V. Units: kg/m³ or g/cm³. Objects denser than water sink; less dense float.', src:'JC Science' },
+  ],
+
+  'lc-bio-genetics': [
+    { q:'DNA base pairing rules?', a:'Adenine (A) pairs with Thymine (T); Guanine (G) pairs with Cytosine (C). In RNA, Uracil (U) replaces Thymine.', src:'LC Biology' },
+    { q:'What is DNA replication?', a:'DNA unwinds; each strand serves as a template; complementary bases pair up to produce two identical daughter DNA molecules. Occurs before cell division.', src:'LC Biology' },
+    { q:'Mitosis vs meiosis?', a:'Mitosis: 2 identical diploid cells — for growth and repair. Meiosis: 4 unique haploid gametes — for sexual reproduction.', src:'LC Biology' },
+    { q:'Mendel\'s Law of Segregation?', a:'Each organism has two alleles per gene; these separate in gamete formation so each gamete carries only one. Offspring get one allele from each parent.', src:'LC Biology' },
+    { q:'Genotype vs phenotype?', a:'Genotype: actual genetic makeup (e.g. Tt). Phenotype: physical characteristic expressed (e.g. tall). TT and Tt can have the same phenotype.', src:'LC Biology' },
+    { q:'What is transcription?', a:'RNA polymerase reads the DNA template in the nucleus and builds a complementary mRNA strand, which moves to the ribosome.', src:'LC Biology' },
+    { q:'What is translation?', a:'Ribosomes read mRNA codon by codon; tRNA brings matching amino acids which are joined into a polypeptide (protein).', src:'LC Biology' },
+    { q:'What is codominance? Example?', a:'Both alleles fully expressed in a heterozygote. Example: blood group AB (IᴬIᴮ) — both A and B antigens present.', src:'LC Biology' },
+    { q:'What is a sex-linked trait? Example?', a:'Controlled by a gene on the X chromosome. Males (XY) have one X so a recessive allele is expressed. Examples: colour blindness and haemophilia.', src:'LC Biology' },
+    { q:'What is PCR?', a:'Polymerase Chain Reaction — amplifies a specific DNA sequence rapidly using repeated heating/cooling cycles. Used in forensics and medicine.', src:'LC Biology' },
+    { q:'What is crossing over?', a:'During meiosis I, homologous chromosomes exchange segments, creating new allele combinations — a major source of genetic variation.', src:'LC Biology' },
+    { q:'What is genetic engineering?', a:'Direct manipulation of DNA using restriction enzymes and vectors (plasmids). Applications: insulin production, GM crops, gene therapy.', src:'LC Biology' },
+    { q:'What is a mutation?', a:'A permanent change in the DNA base sequence. Can be caused by UV radiation or chemicals. Most are neutral; rarely they drive evolution.', src:'LC Biology' },
+    { q:'Dominant vs recessive alleles?', a:'Dominant: expressed when even one copy is present (Tt = dominant). Recessive: only expressed when two copies present (tt = recessive).', src:'LC Biology' },
+    { q:'What is sex determination in humans?', a:'Females = XX; males = XY. The Y chromosome\'s SRY gene initiates male development. The father\'s sperm determines the child\'s sex.', src:'LC Biology' },
+    { q:'Hardy-Weinberg principle?', a:'In a large, randomly mating population free from evolutionary forces, allele frequencies stay constant between generations.', src:'LC Biology' },
+  ],
+
+  'lc-bio-ecology': [
+    { q:'What is an ecosystem?', a:'A community of living organisms interacting with each other and their non-living environment (soil, water, climate) in a defined area.', src:'LC Biology' },
+    { q:'What is a food chain vs food web?', a:'Food chain: linear sequence of who eats whom (grass → rabbit → fox). Food web: many interconnected food chains — more realistic.', src:'LC Biology' },
+    { q:'What is a producer vs consumer?', a:'Producer: makes its own food via photosynthesis (plants). Consumer: eats other organisms (herbivore, carnivore, omnivore).', src:'LC Biology' },
+    { q:'What is a decomposer?', a:'Organisms (bacteria, fungi) that break down dead matter into nutrients, recycling them back into the soil. Essential for nutrient cycling.', src:'LC Biology' },
+    { q:'What is a niche?', a:'The role an organism plays in its ecosystem — what it eats, where it lives, how it reproduces. No two species can occupy the same niche.', src:'LC Biology' },
+    { q:'What is competition in ecology?', a:'When organisms compete for limited resources (food, space, light). Intraspecific: same species. Interspecific: different species.', src:'LC Biology' },
+    { q:'What is primary succession?', a:'The development of an ecosystem on bare, previously lifeless ground (e.g. newly formed volcanic rock) over many years.', src:'LC Biology' },
+    { q:'What is eutrophication?', a:'Excessive nutrients (often from fertilisers) enter a waterway, causing algae to bloom. The algae die, bacteria decompose them using up oxygen, killing aquatic life.', src:'LC Biology' },
+    { q:'What is biodiversity?', a:'The variety of life in an area — species diversity, genetic diversity, and ecosystem diversity. High biodiversity indicates a healthy ecosystem.', src:'LC Biology' },
+    { q:'What is the nitrogen cycle?', a:'Nitrogen moves through ecosystems: fixation (bacteria convert N₂ to ammonia), nitrification, absorption by plants, decomposition, and denitrification.', src:'LC Biology' },
+  ],
+
+  'lc-bio-cells': [
+    { q:'What is the fluid mosaic model?', a:'The structure of the cell membrane — a phospholipid bilayer with proteins embedded throughout. It is dynamic (fluid) and has a mosaic of proteins.', src:'LC Biology' },
+    { q:'What is active transport?', a:'Movement of molecules across a membrane against the concentration gradient, using energy (ATP) and carrier proteins. E.g. absorption of glucose in the gut.', src:'LC Biology' },
+    { q:'What is facilitated diffusion?', a:'Passive movement of molecules across a membrane via protein channels — no energy needed but requires specific carrier proteins.', src:'LC Biology' },
+    { q:'What is an enzyme?', a:'A biological catalyst that speeds up chemical reactions without being used up. Each enzyme has a specific active site (lock and key model).', src:'LC Biology' },
+    { q:'What affects enzyme activity?', a:'Temperature (optimum ~37°C for human enzymes), pH (each enzyme has an optimum pH), and substrate concentration.', src:'LC Biology' },
+    { q:'What is enzyme denaturation?', a:'When high temperature or extreme pH permanently changes the shape of an enzyme\'s active site — it can no longer bind its substrate.', src:'LC Biology' },
+    { q:'What is ATP?', a:'Adenosine Triphosphate — the universal energy currency of cells. Produced in mitochondria during respiration; releases energy when broken down to ADP.', src:'LC Biology' },
+    { q:'What is diffusion?', a:'Net movement of molecules from high to low concentration — down the concentration gradient. Passive; requires no energy.', src:'LC Biology' },
+    { q:'What is the cell cycle?', a:'The sequence of events in cell division: Interphase (cell grows, DNA replicates), Mitosis (nuclear division), Cytokinesis (cell splits into two).', src:'LC Biology' },
+    { q:'What is the endoplasmic reticulum?', a:'A network of membranes in the cytoplasm. Rough ER (has ribosomes) makes proteins. Smooth ER makes lipids and detoxifies.', src:'LC Biology' },
+    { q:'What is the Golgi apparatus?', a:'Processes and packages proteins and lipids from the ER, then sends them to where they are needed inside or outside the cell.', src:'LC Biology' },
+    { q:'What is the role of the ribosome?', a:'The site of protein synthesis (translation). Reads mRNA and assembles amino acids into polypeptides. Found on rough ER or free in cytoplasm.', src:'LC Biology' },
+  ],
+
+  'lc-chem-organic': [
+    { q:'What is an alkane? Examples?', a:'Saturated hydrocarbon with only single C-C bonds. Formula CₙH₂ₙ₊₂. Examples: methane (CH₄), ethane (C₂H₆). Undergo substitution reactions.', src:'LC Chemistry' },
+    { q:'Saturated vs unsaturated hydrocarbons?', a:'Saturated: only single bonds (alkanes) — do NOT decolourise bromine water. Unsaturated: C=C or C≡C bonds (alkenes/alkynes) — DO decolourise bromine water.', src:'LC Chemistry' },
+    { q:'Test for an alkene?', a:'Add bromine water (orange). Alkene decolourises it immediately (goes colourless) via an addition reaction with the C=C bond.', src:'LC Chemistry' },
+    { q:'What is an ester? How is it formed?', a:'Formed by reacting a carboxylic acid with an alcohol (esterification), producing a salt/ester and water. H₂SO₄ catalyst used. Esters give fruit fragrances.', src:'LC Chemistry' },
+    { q:'What is saponification?', a:'Alkaline hydrolysis of an ester using NaOH — produces a carboxylate salt and alcohol. Basis of soap making (fats + NaOH → soap + glycerol).', src:'LC Chemistry' },
+    { q:'What is cracking?', a:'Thermal or catalytic decomposition of large hydrocarbons (from crude oil) into smaller, more useful ones. Produces petrol fractions and alkenes for plastics.', src:'LC Chemistry' },
+    { q:'What is the functional group of alcohols?', a:'The hydroxyl group: –OH. Examples: methanol (CH₃OH), ethanol (C₂H₅OH). Primary alcohols can be oxidised to aldehydes then carboxylic acids.', src:'LC Chemistry' },
+    { q:'What is fermentation? Equation?', a:'Yeast breaks glucose into ethanol and CO₂ without oxygen: C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂. Used in brewing and baking.', src:'LC Chemistry' },
+    { q:'What is addition polymerisation? Example?', a:'Alkene monomers (with C=C) join together — the double bond opens to form single bonds. Ethene → polyethene. No atoms lost.', src:'LC Chemistry' },
+    { q:'Complete vs incomplete combustion?', a:'Complete (excess O₂): → CO₂ + H₂O. Incomplete (limited O₂): also produces toxic CO and soot. Blue flame = complete.', src:'LC Chemistry' },
+    { q:'What are structural isomers? Example?', a:'Same molecular formula, different structural arrangements. Butane and methylpropane are both C₄H₁₀ but have different structures and boiling points.', src:'LC Chemistry' },
+    { q:'What is a carboxylic acid? Example?', a:'Contains –COOH group. Named with suffix "-anoic acid." Ethanoic acid (CH₃COOH) is found in vinegar. Reacts with alcohols to form esters.', src:'LC Chemistry' },
+    { q:'What is a polymer?', a:'A large molecule of many repeating monomers. Addition polymers (polyethene, PVC) from alkenes; condensation polymers (nylon, polyester) release H₂O or HCl.', src:'LC Chemistry' },
+    { q:'Alkene and alkyne general formulas?', a:'Alkenes: CₙH₂ₙ (one C=C). Alkynes: CₙH₂ₙ₋₂ (one C≡C). Both unsaturated; undergo addition reactions.', src:'LC Chemistry' },
+  ],
+
+  'lc-chem-reactions': [
+    { q:'What is the rate of reaction?', a:'The speed at which reactants are converted to products. Measured by change in concentration, mass, or volume of gas per unit time.', src:'LC Chemistry' },
+    { q:'Factors affecting rate of reaction?', a:'Temperature, concentration, surface area, presence of a catalyst, and pressure (for gases). All work by changing the frequency or energy of collisions.', src:'LC Chemistry' },
+    { q:'What is collision theory?', a:'Reactions occur when particles collide with sufficient energy (activation energy) and correct orientation. More collisions = faster rate.', src:'LC Chemistry' },
+    { q:'What is activation energy?', a:'The minimum energy required for a reaction to occur. A catalyst lowers the activation energy, speeding up the reaction without being used up.', src:'LC Chemistry' },
+    { q:'What is a catalyst?', a:'A substance that speeds up a reaction by providing an alternative pathway with lower activation energy. Not used up in the reaction.', src:'LC Chemistry' },
+    { q:'What is an exothermic vs endothermic reaction?', a:'Exothermic: releases energy (temperature rises, ΔH < 0). E.g. combustion. Endothermic: absorbs energy (temperature falls, ΔH > 0). E.g. dissolving ammonium nitrate.', src:'LC Chemistry' },
+    { q:'What is equilibrium?', a:'When the forward and reverse reactions occur at the same rate, so concentrations of reactants and products stay constant. Dynamic — both reactions still happening.', src:'LC Chemistry' },
+    { q:'What is Le Chatelier\'s Principle?', a:'If a stress is applied to an equilibrium (change in temperature, pressure, or concentration), the system shifts to counteract that stress.', src:'LC Chemistry' },
+    { q:'What is titration?', a:'A technique to find the concentration of an unknown solution by reacting it with a standard solution. An indicator shows the endpoint (neutralisation point).', src:'LC Chemistry' },
+    { q:'What is oxidation and reduction (OILRIG)?', a:'Oxidation Is Loss (of electrons); Reduction Is Gain (of electrons). They always occur together — redox reactions. E.g. rusting, electrolysis.', src:'LC Chemistry' },
+  ],
+
+  'lc-chem-periodic': [
+    { q:'What is the Periodic Table?', a:'Elements arranged by increasing atomic number. Elements in the same GROUP have similar properties; elements in the same PERIOD have the same number of electron shells.', src:'LC Chemistry', img:'atom', ansImg:'atomAnswer', imgLabel:'Label the parts of this atom.' },
+    { q:'What is an ionic bond?', a:'A bond formed when electrons are transferred from a metal to a non-metal, creating oppositely charged ions that attract each other. E.g. NaCl.', src:'LC Chemistry' },
+    { q:'What is a covalent bond?', a:'A bond formed when two non-metal atoms share a pair of electrons. E.g. H₂O, CO₂. Can be single (H–H), double (O=O), or triple (N≡N).', src:'LC Chemistry' },
+    { q:'What is a metallic bond?', a:'Positive metal ions surrounded by a "sea" of delocalised electrons. Explains conductivity, malleability, and high melting points of metals.', src:'LC Chemistry' },
+    { q:'What are noble gases and why are they unreactive?', a:'Group 0/18 elements (He, Ne, Ar, Kr). They have full outer electron shells so do not need to gain or lose electrons — extremely unreactive.', src:'LC Chemistry' },
+    { q:'What are halogens?', a:'Group 7 elements (F, Cl, Br, I). Highly reactive non-metals with 7 outer electrons — they gain 1 electron easily to form halide ions (F⁻, Cl⁻, etc.).', src:'LC Chemistry' },
+    { q:'What is electronegativity?', a:'The ability of an atom to attract electrons in a bond. Increases across a period (left to right) and up a group. Fluorine is the most electronegative element.', src:'LC Chemistry' },
+    { q:'What is atomic number vs mass number?', a:'Atomic number = number of protons (identifies element). Mass number = protons + neutrons. E.g. carbon: atomic number 6, mass number 12.', src:'LC Chemistry' },
+    { q:'What are isotopes?', a:'Atoms of the same element with the same atomic number but different mass numbers (different numbers of neutrons). E.g. Carbon-12 and Carbon-14.', src:'LC Chemistry' },
+    { q:'What is the trend in reactivity down Group 1 (alkali metals)?', a:'Reactivity increases down the group. Li reacts slowly, Na vigorously, K violently with water. Outer electron is further from nucleus — easier to lose.', src:'LC Chemistry' },
+  ],
+
+  'lc-phys-mechanics': [
+    { q:'Newton\'s First Law?', a:'An object stays at rest or moves at constant velocity unless acted on by a net external force. This property is inertia.', src:'LC Physics' },
+    { q:'Newton\'s Second Law?', a:'F = ma. Net force equals mass times acceleration. Unit: Newton (1 N = 1 kg·m/s²).', src:'LC Physics' },
+    { q:'Newton\'s Third Law?', a:'Every action has an equal and opposite reaction — forces always act in pairs on different objects.', src:'LC Physics' },
+    { q:'Mass vs weight?', a:'Mass: amount of matter (kg — constant everywhere). Weight: gravitational force W = mg (Newtons — varies with g).', src:'LC Physics' },
+    { q:'What is momentum? Conservation law?', a:'p = mv (kg·m/s). In a closed system: total momentum before collision = total momentum after.', src:'LC Physics' },
+    { q:'SUVAT equations?', a:'v = u + at; s = ut + ½at²; v² = u² + 2as; s = ½(u+v)t. (s=displacement, u=initial, v=final, a=acceleration, t=time)', src:'LC Physics' },
+    { q:'Kinetic energy and potential energy?', a:'KE = ½mv². GPE = mgh. In free fall: KE gained = GPE lost (conservation of energy).', src:'LC Physics' },
+    { q:'What is terminal velocity?', a:'The constant velocity reached when gravity equals air resistance — net force = 0, so acceleration = 0. A skydiver reaches ~55 m/s.', src:'LC Physics' },
+    { q:'What is work done?', a:'W = Fd (force × displacement in direction of force). Unit: Joule (J = N·m).', src:'LC Physics' },
+    { q:'What is power?', a:'P = W/t = Fv. Rate of doing work. Unit: Watt (W = J/s).', src:'LC Physics' },
+    { q:'Hooke\'s Law?', a:'F = ke. Extension is proportional to force applied (within elastic limit). k = spring constant (N/m).', src:'LC Physics' },
+    { q:'Centripetal force?', a:'F = mv²/r, directed towards centre. Not a separate force — it is the net force providing circular motion (e.g. tension, gravity).', src:'LC Physics' },
+    { q:'Newton\'s Law of Universal Gravitation?', a:'F = Gm₁m₂/r². Every mass attracts every other mass. G = 6.67 × 10⁻¹¹ N·m²/kg².', src:'LC Physics' },
+    { q:'Scalar vs vector? Examples?', a:'Scalar: magnitude only (speed, mass, energy). Vector: magnitude + direction (velocity, force, acceleration, momentum).', src:'LC Physics' },
+  ],
+
+  'lc-phys-waves': [
+    { q:'Transverse vs longitudinal waves?', a:'Transverse: particles vibrate perpendicular to wave direction (light, water). Longitudinal: particles vibrate parallel to wave direction (sound).', src:'LC Physics' },
+    { q:'Wave equation?', a:'v = fλ. Wave speed = frequency × wavelength. If frequency increases, wavelength decreases (at constant speed).', src:'LC Physics' },
+    { q:'What is the Doppler effect?', a:'Apparent change in frequency when source and observer move relative to each other. Source approaching → higher frequency. Used in radar and medical ultrasound.', src:'LC Physics' },
+    { q:'What is diffraction?', a:'Bending of waves around obstacles or through gaps. Most pronounced when gap size ≈ wavelength.', src:'LC Physics' },
+    { q:'Law of reflection?', a:'Angle of incidence = angle of reflection (from the normal). Incident ray, reflected ray, and normal all lie in the same plane.', src:'LC Physics' },
+    { q:'What is refraction?', a:'Bending of waves when passing from one medium to another due to a change in speed. Light bends towards the normal when entering a denser medium.', src:'LC Physics' },
+    { q:'Snell\'s Law?', a:'n₁ sin θ₁ = n₂ sin θ₂. Refractive index n = c/v (speed of light in vacuum / speed in medium).', src:'LC Physics' },
+    { q:'What is total internal reflection?', a:'When light hits a less-dense medium at an angle greater than the critical angle — all light reflects back. Used in optical fibres.', src:'LC Physics' },
+    { q:'What is the electromagnetic spectrum?', a:'Full range of EM radiation (gamma, X-ray, UV, visible, IR, microwave, radio). All travel at c = 3 × 10⁸ m/s in a vacuum.', src:'LC Physics' },
+    { q:'Constructive vs destructive interference?', a:'Constructive: waves in phase (crest + crest) → amplitude increases. Destructive: out of phase (crest + trough) → amplitude decreases.', src:'LC Physics' },
+    { q:'What is resonance?', a:'When a system is driven at its natural frequency, amplitude greatly increases. Example: tuning fork. Can cause structural failure.', src:'LC Physics' },
+    { q:'Speed of sound in air?', a:'~340 m/s at 20°C. Increases with temperature. Faster in liquids (~1500 m/s in water) and solids than in gases.', src:'LC Physics' },
+  ],
+
+  'lc-phys-electricity': [
+    { q:'What is Ohm\'s Law?', a:'V = IR. Voltage = Current × Resistance. If resistance doubles and voltage stays constant, current halves.', src:'LC Physics' },
+    { q:'What is the unit of electric charge?', a:'The Coulomb (C). Charge Q = It (current × time). One coulomb is the charge transferred by 1 ampere in 1 second.', src:'LC Physics' },
+    { q:'Series vs parallel circuits?', a:'Series: same current through all components, voltages add up. Parallel: same voltage across all branches, currents add up.', src:'LC Physics' },
+    { q:'What is electrical power?', a:'P = IV = I²R = V²/R. Unit: Watt (W). Energy used = Pt (in joules) or in kWh for electricity bills.', src:'LC Physics' },
+    { q:'What is a semiconductor?', a:'A material with conductivity between a conductor and insulator. Silicon is most common. Conductivity can be altered by adding impurities (doping). Used in transistors, diodes.', src:'LC Physics' },
+    { q:'What is electromotive force (EMF)?', a:'The work done per unit charge by a battery to drive current around a circuit. Measured in volts. Not actually a force — it\'s an energy/charge ratio.', src:'LC Physics' },
+    { q:'What is a capacitor?', a:'A component that stores electric charge (energy). Consists of two conducting plates separated by an insulator. Charges up and discharges — used in timing circuits.', src:'LC Physics' },
+    { q:'What is Fleming\'s Left-Hand Rule?', a:'Used for motors. Thumb = Force (motion), Index = Field (north to south), Middle = Current direction.', src:'LC Physics' },
+    { q:'What is electromagnetic induction?', a:'A changing magnetic field induces an EMF in a conductor. Basis of generators and transformers. Described by Faraday\'s Law.', src:'LC Physics' },
+    { q:'What is the difference between AC and DC?', a:'DC (direct current): flows in one direction (batteries). AC (alternating current): direction reverses periodically (mains electricity, 50 Hz in Ireland).', src:'LC Physics' },
+  ],
+
+  'jc-bus-enterprise': [
+    { q:'What is enterprise?', a:'Identifying a business opportunity, organising resources, taking a risk, and starting a business. The person who does this is called an entrepreneur.', src:'JC Business' },
+    { q:'Main forms of business ownership?', a:'Sole trader (1 owner), Partnership (2–20), Private Ltd (Ltd, limited liability), Public Ltd (PLC, shares on stock exchange).', src:'JC Business' },
+    { q:'What is unlimited liability?', a:'The owner is personally responsible for all business debts — they can lose personal assets. Applies to sole traders and general partners.', src:'JC Business' },
+    { q:'What is limited liability?', a:'Shareholders cannot lose more than they invested. Personal assets are protected. Makes limited companies more attractive to investors.', src:'JC Business' },
+    { q:'Characteristics of a good entrepreneur?', a:'Risk-taking, innovative, organised, determined, good communicator, leadership skills, ability to spot opportunities.', src:'JC Business' },
+    { q:'What is a business plan?', a:'A written document outlining the business idea, target market, financial forecasts, and marketing plan. Used to secure bank loans and guide the business.', src:'JC Business' },
+    { q:'Need vs want?', a:'Need: essential for survival (food, shelter). Want: desirable but not essential (smartphone, new car). Business satisfies both profitably.', src:'JC Business' },
+    { q:'What is cash flow?', a:'The movement of money in and out of a business. Even profitable businesses can fail if they run out of cash to pay bills.', src:'JC Business' },
+    { q:'What are the 4 Ps of marketing?', a:'Product (what you sell), Price (what you charge), Place (how you distribute), Promotion (how you advertise).', src:'JC Business' },
+    { q:'What is a cooperative?', a:'A business owned and run by its members who share profits. One member, one vote. Examples: credit unions, Kerry Group (started as a dairy co-op).', src:'JC Business' },
+  ],
+
+  'lc-bus-management': [
+    { q:'Five functions of management?', a:'Planning, Organising, Staffing, Directing/Leading, and Controlling.', src:'LC Business' },
+    { q:'What is Maslow\'s Hierarchy of Needs?', a:'5 motivational levels (bottom to top): Physiological → Safety → Social → Esteem → Self-actualisation. Managers satisfy needs at each level.', src:'LC Business' },
+    { q:'Three leadership styles?', a:'Autocratic (manager decides alone), Democratic (staff involved), Laissez-faire (staff given full freedom). Each suits different situations.', src:'LC Business' },
+    { q:'What is SWOT analysis?', a:'Strengths (internal), Weaknesses (internal), Opportunities (external), Threats (external). Used to assess a business\'s position.', src:'LC Business' },
+    { q:'What is industrial relations?', a:'The relationship between employers and employees (and unions). The WRC (Workplace Relations Commission) resolves disputes in Ireland.', src:'LC Business' },
+    { q:'What is a trade union?', a:'Represents employees in negotiations (collective bargaining) on pay and conditions. Examples in Ireland: SIPTU, Fórsa.', src:'LC Business' },
+    { q:'Role of the Central Bank of Ireland?', a:'Regulates financial institutions, maintains stability, implements ECB monetary policy, and protects consumers.', src:'LC Business' },
+    { q:'Private Ltd vs Public Ltd company?', a:'Private Ltd (Ltd): 1–149 shareholders, no public share sale. Public Ltd (PLC): shares traded on a stock exchange (e.g. Ryanair PLC).', src:'LC Business' },
+    { q:'What is CSR?', a:'Corporate Social Responsibility — businesses have obligations beyond profit to employees, customers, the environment, and society.', src:'LC Business' },
+    { q:'What is break-even analysis?', a:'Break-even = Fixed Costs ÷ (Selling Price − Variable Cost per unit). Below = loss; above = profit.', src:'LC Business' },
+    { q:'What is franchising?', a:'Franchisor licenses brand and methods to a franchisee for fees and royalties. Lower risk for franchisee. Examples: McDonald\'s, Supermac\'s.', src:'LC Business' },
+    { q:'What is the CRO?', a:'Companies Registration Office — all Irish companies must register here. It maintains public records of company details and annual returns.', src:'LC Business' },
+  ],
+
+  'jc-eng-fiction': [
+    { q:'What is a short story\'s exposition?', a:'The opening section that introduces characters, setting, and background information — sets the scene before the main conflict begins.', src:'JC English' },
+    { q:'What is the climax in fiction?', a:'The point of highest tension or drama in a story — the turning point where the conflict is at its most intense.', src:'JC English' },
+    { q:'What is a narrator?', a:'The voice telling the story. First person (I/we) — inside the story. Third person (he/she/they) — outside the story.', src:'JC English' },
+    { q:'What is imagery in English literature?', a:'Descriptive language that appeals to the senses — sight, sound, taste, touch, smell — to create a vivid picture in the reader\'s mind.', src:'JC English' },
+    { q:'What is a simile vs a metaphor?', a:'Simile: comparison using "like" or "as" (fast as lightning). Metaphor: direct comparison without "like/as" (he was a lion in battle).', src:'JC English' },
+    { q:'What is theme in a story?', a:'The central idea or message — the big question or truth the author explores. E.g. loneliness, courage, loss of innocence.', src:'JC English' },
+    { q:'What is characterisation?', a:'How an author develops a character — through description, dialogue, actions, thoughts, and how others react to them.', src:'JC English' },
+    { q:'What is foreshadowing?', a:'When the author drops hints or clues about what will happen later in the story — creates suspense and anticipation.', src:'JC English' },
+  ],
+
+  'lc-eng-poetry': [
+    { q:'Who is Seamus Heaney and his main themes?', a:'Irish Nobel laureate (1939–2013) from Co. Derry. Themes: rural childhood, Irish identity, memory, craft, and nature. Key poems: "Digging," "Mid-Term Break."', src:'LC English' },
+    { q:'What is the theme of Heaney\'s "Digging"?', a:'The poet decides to "dig" with his pen, honouring his father and grandfather\'s physical craft through his art. Themes: inheritance, identity, craft.', src:'LC English' },
+    { q:'What is the theme of "Mid-Term Break"?', a:'About the death of Heaney\'s 4-year-old brother Christopher. The final devastating couplet underscores the waste of young life. Theme: grief, loss.', src:'LC English' },
+    { q:'Who is Eavan Boland?', a:'Irish poet (1944–2020) who centred women\'s domestic lives in poetry and challenged how women were mythologised in Irish nationalist verse.', src:'LC English' },
+    { q:'What is Yeats\'s "The Second Coming" about?', a:'Written after WWI using apocalyptic imagery. Civilisation is falling apart — "the centre cannot hold." A terrifying new era is coming.', src:'LC English' },
+    { q:'Most important poetic devices to analyse?', a:'Imagery, metaphor, simile, alliteration, assonance, enjambment, caesura, tone, rhyme scheme, stanza structure, and the volta (turning point).', src:'LC English' },
+    { q:'What is enjambment?', a:'A sentence running past the end of a line without a pause, into the next line. Creates flow, urgency, or breathlessness.', src:'LC English' },
+    { q:'Who is Patrick Kavanagh and "The Great Hunger"?', a:'Irish poet (1904–1967). "The Great Hunger" depicts the spiritual poverty of an Irish bachelor farmer. Criticises rural life and the Church.', src:'LC English' },
+    { q:'Theme of Yeats\'s "The Wild Swans at Coole"?', a:'Returning to Coole Park after 19 years, the poet sees 59 unchanged swans while he himself has aged. Theme: the passage of time, loss of youth.', src:'LC English' },
+    { q:'What is a volta in a sonnet?', a:'The "turn" — a shift in argument or mood. In a Petrarchan sonnet: after line 8. In a Shakespearean: before the final couplet.', src:'LC English' },
+    { q:'Features of a Shakespearean sonnet?', a:'14 lines, iambic pentameter. Structure: 3 quatrains (ABAB CDCD EFEF) + 1 couplet (GG). The couplet usually contains the conclusion.', src:'LC English' },
+    { q:'What is assonance? Example?', a:'Repetition of vowel sounds in nearby words. Creates musicality. Example from Heaney: the repeated "o" sounds in "gravelly ground."', src:'LC English' },
+    { q:'What is free verse?', a:'Poetry with no fixed rhyme or metre. The poet controls line length and structure freely. Used extensively by Heaney and Boland.', src:'LC English' },
+    { q:'Theme of Boland\'s "This Moment"?', a:'A brief poem capturing dusk in a suburb — a woman waits for her child. Elevates the ordinary to the mythic. Theme: motherhood, overlooked domestic beauty.', src:'LC English' },
+  ],
+
+  'lc-eng-drama': [
+    { q:'What are the key themes in Shakespeare\'s Hamlet?', a:'Revenge, corruption, mortality, madness, betrayal, and the difficulty of action. Famous soliloquy: "To be or not to be."', src:'LC English' },
+    { q:'What is a soliloquy?', a:'A speech where a character speaks their thoughts aloud alone on stage. Gives the audience direct access to the character\'s inner mind.', src:'LC English' },
+    { q:'What is dramatic irony?', a:'When the audience knows something important that a character on stage doesn\'t. Creates tension, humour, or tragedy.', src:'LC English' },
+    { q:'What is a tragic hero?', a:'A character with great status who contains a fatal flaw (hamartia) leading to their downfall. Examples: Hamlet, Macbeth, Othello.', src:'LC English' },
+    { q:'What is Aristotle\'s catharsis?', a:'The emotional release felt by an audience watching tragedy — pity and fear are aroused and then purged. Central to Greek tragedy.', src:'LC English' },
+    { q:'Themes in Macbeth?', a:'Ambition, guilt, fate vs free will, the corrupting nature of power, and the supernatural (witches). Lady Macbeth is a key driver of action.', src:'LC English' },
+    { q:'What is the three unities in classical drama?', a:'Unity of time (action in 24 hours), place (single location), and action (one main plot). From Aristotle — observed in Greek tragedy.', src:'LC English' },
+    { q:'What is an aside in drama?', a:'A short comment spoken directly to the audience by a character, unheard by other characters on stage. Reveals hidden thoughts or intentions.', src:'LC English' },
+  ],
+
+  'jc-french-vocab': [
+    { q:'"I live in Ireland" in French?', a:'J\'habite en Irlande. (Habiter = to live; en + feminine country = en Irlande; au + masculine country = au Japon.)', src:'JC French' },
+    { q:'How do you form the passé composé?', a:'Subject + avoir/être + past participle. Most verbs use avoir (j\'ai mangé). Motion and reflexive verbs use être (je suis allé/e).', src:'JC French' },
+    { q:'"I would like" in French?', a:'Je voudrais (conditional of vouloir). Used politely when ordering food or making requests.', src:'JC French' },
+    { q:'Tu vs vous?', a:'Tu: informal singular (friends, family). Vous: formal singular (strangers, teachers) or plural (2+ people).', src:'JC French' },
+    { q:'How do you form a negative?', a:'Ne...pas around the verb: Je ne mange pas de viande. Others: ne...jamais (never), ne...plus (no more), ne...rien (nothing).', src:'JC French' },
+    { q:'French subject pronouns?', a:'Je, tu, il/elle, nous, vous, ils/elles. Ils is used for any mixed-gender group.', src:'JC French' },
+    { q:'Possessive adjectives for "my"?', a:'Mon (m. singular), ma (f. singular), mes (plural). Before a vowel, always use mon: mon amie.', src:'JC French' },
+    { q:'How do you form the future tense?', a:'Infinitive + endings: -ai, -as, -a, -ons, -ez, -ont. Irregulars: être → serai, avoir → aurai, aller → irai, faire → ferai.', src:'JC French' },
+    { q:'What is the partitive article?', a:'Du (m), de la (f), des (pl) — means "some." After a negative, all become de: Je ne mange pas de pain.', src:'JC French' },
+    { q:'How do you say the time (e.g. 3:30)?', a:'Il est trois heures et demie. Midi = noon; minuit = midnight. 24-hour clock used in formal French: dix-sept heures.', src:'JC French' },
+    { q:'How to ask someone\'s age?', a:'Tu as quel âge? / Vous avez quel âge? Answer: J\'ai seize ans. Use avoir (not être) for age in French.', src:'JC French' },
+    { q:'"Can I / May I" in French?', a:'Est-ce que je peux + infinitive? Puis-je + infinitive? (formal). E.g. Est-ce que je peux sortir?', src:'JC French' },
+  ],
+
+  'lc-french-grammar': [
+    { q:'How do you form the subjunctive?', a:'Used after expressions of doubt, emotion, necessity: il faut que, je veux que, bien que. Stem from "ils" present tense + subjunctive endings.', src:'LC French' },
+    { q:'What is the conditional tense and how is it formed?', a:'Used for "would." Future stem + imperfect endings (-ais, -ais, -ait, -ions, -iez, -aient). Je mangerais = I would eat.', src:'LC French' },
+    { q:'What is the imperfect tense (imparfait)?', a:'Used for ongoing past states, habits, or descriptions. Stem from nous present tense + endings: -ais, -ais, -ait, -ions, -iez, -aient.', src:'LC French' },
+    { q:'Passé composé vs imparfait?', a:'Passé composé: completed actions (I ate). Imparfait: ongoing states, habits, background (I was eating, I used to eat).', src:'LC French' },
+    { q:'How do you form the pluperfect (plus-que-parfait)?', a:'Imperfect of avoir/être + past participle. E.g. j\'avais mangé (I had eaten). Used for actions completed before another past action.', src:'LC French' },
+    { q:'What are relative pronouns qui and que?', a:'Qui = who/which (subject). Que = whom/which (object). L\'homme qui parle (who speaks). Le livre que je lis (that I\'m reading).', src:'LC French' },
+    { q:'What are direct and indirect object pronouns?', a:'Direct: me, te, le, la, nous, vous, les (replaces a direct object). Indirect: me, te, lui, nous, vous, leur (replaces à + person).', src:'LC French' },
+    { q:'What is the reflexive verb form?', a:'Subject + reflexive pronoun (me, te, se, nous, vous, se) + verb. Je me lève (I get up). Always use être in passé composé.', src:'LC French' },
+    { q:'What is the passive voice in French?', a:'Être + past participle (agree with subject). Le livre est lu par moi (The book is read by me). Use par for the agent.', src:'LC French' },
+    { q:'How do you use depuis?', a:'Depuis + present tense for ongoing action. J\'habite ici depuis 5 ans = I have lived here for 5 years (and still do).', src:'LC French' },
+    { q:'What is an indirect speech (reported speech)?', a:'Reporting what someone said. Direct: Il dit "je suis fatigué." Indirect: Il dit qu\'il est fatigué. Tenses shift back one step in past context.', src:'LC French' },
+    { q:'Key conjunctions for the LC essay?', a:'Cependant (however), par conséquent (therefore), en outre (furthermore), néanmoins (nevertheless), d\'ailleurs (besides), bien que + subj. (although).', src:'LC French' },
+  ],
+
+  'jc-spanish-vocab': [
+    { q:'"My name is" in Spanish?', a:'Me llamo... (literally "I call myself"). Also: Mi nombre es... Soy = I am can also be used informally.', src:'JC Spanish' },
+    { q:'How do you ask "how are you"?', a:'¿Cómo estás? (informal) / ¿Cómo está usted? (formal). Responses: Muy bien (very well), Regular (so-so), Mal (bad).', src:'JC Spanish' },
+    { q:'Ser vs estar — key difference?', a:'Ser: permanent/inherent qualities (nationality, profession, origin). Estar: temporary states (emotions, location, health). Both mean "to be."', src:'JC Spanish' },
+    { q:'How do you form the preterite (past tense)?', a:'Regular -AR endings: -é, -aste, -ó, -amos, -asteis, -aron. Regular -ER/-IR: -í, -iste, -ió, -imos, -isteis, -ieron.', src:'JC Spanish' },
+    { q:'How do you say "I like" in Spanish?', a:'Me gusta + singular noun / Me gustan + plural noun. "I like music" = Me gusta la música. "I don\'t like" = No me gusta.', src:'JC Spanish' },
+    { q:'How do you say the time in Spanish?', a:'¿Qué hora es? Son las tres (it\'s 3). Es la una (it\'s 1). Son las tres y media (3:30). Son las dos menos cuarto (quarter to 2).', src:'JC Spanish' },
+    { q:'Numbers 1–10 in Spanish?', a:'uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez.', src:'JC Spanish' },
+    { q:'Days of the week in Spanish?', a:'lunes, martes, miércoles, jueves, viernes, sábado, domingo. Not capitalised in Spanish.', src:'JC Spanish' },
+    { q:'How do you form a negative?', a:'Put no before the verb: No hablo español (I don\'t speak Spanish). Double negative is correct in Spanish: No veo nada (I don\'t see anything).', src:'JC Spanish' },
+    { q:'Tú vs usted?', a:'Tú: informal (friends, family, children). Usted: formal (strangers, older people, professionals). Usted uses third-person verb forms.', src:'JC Spanish' },
+    { q:'How do you form the future tense?', a:'Infinitive + endings: -é, -ás, -á, -emos, -éis, -án. Hablaré = I will speak. Irregulars: tener → tendré, venir → vendré, hacer → haré.', src:'JC Spanish' },
+    { q:'What are the subject pronouns in Spanish?', a:'yo, tú, él/ella/usted, nosotros, vosotros, ellos/ellas/ustedes.', src:'JC Spanish' },
+  ],
+
+  'jc-irish-vocab': [
+    { q:'"I am happy" in Irish?', a:'Táim sásta. / Tá mé sásta. "I am not happy" = Níl mé sásta. / Nílim sásta.', src:'JC Irish' },
+    { q:'How do you introduce yourself in Irish?', a:'Is mise [ainm]. Tá mé [aois] bliain d\'aois. Is as [áit] mé.', src:'JC Irish' },
+    { q:'Two main tenses for the exam?', a:'An aimsir chaite (past tense) and an aimsir láithreach (present tense). The future (an aimsir fháistineach) is also needed.', src:'JC Irish' },
+    { q:'How do you form a question in Irish?', a:'An bhfuil...? (Are...?). Ar + past tense for questions in the past. Negative: Nach bhfuil...?', src:'JC Irish' },
+    { q:'"Cad é mar atá tú?" — meaning and response?', a:'"How are you?" Responses: Táim go maith, go hiontach, go dona, Níl mé rómhaith.', src:'JC Irish' },
+    { q:'Weather phrases in Irish?', a:'Tá sé fuar (cold), te (hot), ag cur báistí (raining), gréine (sunny), gaofar (windy), ceomhar (foggy).', src:'JC Irish' },
+    { q:'How do you say you like/dislike something?', a:'Is maith liom... (I like), Ní maith liom... (I don\'t like), Is breá liom... (I love), Is fuath liom... (I hate).', src:'JC Irish' },
+    { q:'What is a séimhiú (lenition)?', a:'A "h" added after the first consonant to soften it: maith → mhaith. Used after certain particles and prepositions.', src:'JC Irish' },
+    { q:'What is an urú (eclipsis)?', a:'A letter added before the first consonant to replace its sound: c → gc, b → mb, d → nd. E.g. i mBaile Átha Cliath (in Dublin).', src:'JC Irish' },
+    { q:'Opening and closing a letter in Irish?', a:'Opening: A [ainm], a chara, Closing: Le meas, Le grá, or Slán go fóill. Followed by your name.', src:'JC Irish' },
+    { q:'School subjects in Irish?', a:'Gaeilge, Béarla, Matamaitic, Stair, Tíreolaíocht, Eolaíocht, Corpoideachas, Fraincis, Eacnamaíocht Bhaile.', src:'JC Irish' },
+    { q:'Common conjunctions in Irish?', a:'agus (and), ach (but), mar (because), nuair (when), má (if), dá bhrí sin (therefore), chomh maith (also).', src:'JC Irish' },
+  ],
+
+  'lc-irish-poetry': [
+    { q:'What are the key themes in "Caoineadh Art Uí Laoghaire" by Eibhlín Dubh?', a:'Grief, love, injustice, and colonial oppression. Eibhlín mourns her husband Art, killed by Captain Morris in 1773 for refusing to sell his horse.', src:'LC Irish' },
+    { q:'What is the metre of "Caoineadh Art Uí Laoghaire"?', a:'It is a caoineadh (keen/lament) — an oral tradition of rhythmic mourning poetry, recited/sung by women at funerals in Irish tradition.', src:'LC Irish' },
+    { q:'Themes of "An tEarrach Thiar" by Máirtín Ó Direáin?', a:'Nostalgia and loss — the poet contrasts the authentic life of Aran with the emptiness of urban modernity.', src:'LC Irish' },
+    { q:'What is "Colmcille Cráite" about?', a:'The anguish of St. Colmcille (Columba) leaving Ireland for exile in Scotland. Themes: exile, longing, the pain of separation from one\'s homeland.', src:'LC Irish' },
+    { q:'Who wrote "Mo Ghrá-sa (Idir Lúibíní)"?', a:'Nuala Ní Dhomhnaill. It explores love and language — the brackets suggest hidden or suppressed feelings. Themes: love, identity, the Irish language.', src:'LC Irish' },
+    { q:'What is the theme of "Géibheann" by Caitlín Maude?', a:'A caged panther is used as a metaphor for oppression — possibly the Irish language, women, or any suppressed identity. Theme: confinement vs freedom.', src:'LC Irish' },
+    { q:'What are the features of Gaelic poetry (filíocht)?', a:'Strict metre (amhrán or dán díreach), assonance, rhyme, repetition, and vivid imagery. The sean-nós tradition is closely linked.', src:'LC Irish' },
+    { q:'Who was Máirtín Ó Direáin?', a:'Poet from Inis Mór, Aran Islands (1910–1988). Wrote about the loss of traditional island life and the alienation of modern city living.', src:'LC Irish' },
+    { q:'What is "Faoiseamh a Gheobhadsa" about?', a:'A poem by Seán Ó Ríordáin about finding peace and solace in the Irish language itself as an escape from modern life and illness.', src:'LC Irish' },
+    { q:'What is "An Spailpín Fánach"?', a:'A traditional poem about a wandering seasonal labourer (spailpín). He describes his hardship and social humiliation — a voice for the rural poor.', src:'LC Irish' },
+  ],
+
+  'lc-maths-stats': [
+    { q:'What is the mean, median, and mode?', a:'Mean: sum ÷ count. Median: middle value when ordered. Mode: most frequent value. All are measures of central tendency.', src:'LC Maths' },
+    { q:'What is standard deviation?', a:'Measures spread of data around the mean. Low σ = data clustered close to mean; high σ = data spread widely. Given in Formulae and Tables booklet.', src:'LC Maths' },
+    { q:'What are mutually exclusive events?', a:'Events that cannot happen at the same time. P(A or B) = P(A) + P(B). E.g. rolling a 2 or a 5 on one die.', src:'LC Maths' },
+    { q:'What are independent events?', a:'The outcome of one event doesn\'t affect the other. P(A and B) = P(A) × P(B). E.g. tossing two coins.', src:'LC Maths' },
+    { q:'What is a normal distribution?', a:'A bell-shaped, symmetric distribution. Mean = median = mode. About 68% of data lies within 1σ; 95% within 2σ; 99.7% within 3σ.', src:'LC Maths' },
+    { q:'What is the difference between a sample and a population?', a:'Population: entire group of interest. Sample: a subset used to draw inferences about the population. Good samples are random and representative.', src:'LC Maths' },
+    { q:'What is correlation?', a:'The strength and direction of a linear relationship between two variables. Ranges from -1 (perfect negative) to +1 (perfect positive). 0 = no correlation.', src:'LC Maths' },
+    { q:'What is Bernoulli/binomial distribution?', a:'Models the probability of exactly k successes in n independent trials, each with probability p. Formula given in Formulae and Tables booklet.', src:'LC Maths' },
+    { q:'What is the margin of error in a survey?', a:'The range within which the true population parameter likely lies. For a proportion p with sample size n: E = 1/√n. 95% confidence.', src:'LC Maths' },
+    { q:'What is conditional probability?', a:'P(A|B) = P(A and B) / P(B). The probability of A given that B has already occurred. Calculated using a two-way table or tree diagram.', src:'LC Maths' },
+  ],
+
+  'lc-maths-sequences': [
+    { q:'What is an arithmetic sequence?', a:'A sequence where consecutive terms differ by a constant (the common difference d). E.g. 2, 5, 8, 11… (d = 3). nth term: Tn = a + (n-1)d.', src:'LC Maths' },
+    { q:'Sum of an arithmetic series?', a:'Sn = n/2 × (a + l) or Sn = n/2 × (2a + (n-1)d). Where a = first term, l = last term, n = number of terms.', src:'LC Maths' },
+    { q:'What is a geometric sequence?', a:'A sequence where each term is multiplied by a constant ratio r. E.g. 3, 6, 12, 24… (r = 2). nth term: Tn = ar^(n-1).', src:'LC Maths' },
+    { q:'Sum of a geometric series?', a:'Sn = a(1-rⁿ)/(1-r) for r ≠ 1. For infinite series (|r| < 1): S∞ = a/(1-r).', src:'LC Maths' },
+    { q:'What is a quadratic sequence?', a:'A sequence where the second differences are constant. E.g. 1, 4, 9, 16… (squares). nth term is a quadratic expression in n.', src:'LC Maths' },
+    { q:'What is the sum of the first n natural numbers?', a:'1+2+3+…+n = n(n+1)/2. E.g. sum of 1 to 100 = 100×101/2 = 5050.', src:'LC Maths' },
+    { q:'When does a geometric series converge?', a:'When the common ratio |r| < 1. The series has a finite sum: S∞ = a/(1-r). If |r| ≥ 1, the series diverges (no finite sum).', src:'LC Maths' },
+    { q:'What is the Fibonacci sequence?', a:'1, 1, 2, 3, 5, 8, 13… Each term is the sum of the two preceding terms. Not arithmetic or geometric — a recurrence relation.', src:'LC Maths' },
+  ],
+
+  'jc-maths-geometry': [
+    { q:'Area of a triangle?', a:'A = ½ × base × height. For a triangle with sides a, b and included angle C: A = ½ab sinC.', src:'JC Maths' },
+    { q:'Pythagoras\' theorem?', a:'In a right-angled triangle: a² + b² = c² where c is the hypotenuse (longest side, opposite the right angle).', src:'JC Maths' },
+    { q:'Sum of angles in a triangle?', a:'Always 180°. Sum of angles in a quadrilateral = 360°. Sum of angles in a polygon of n sides = (n-2) × 180°.', src:'JC Maths' },
+    { q:'What is a tangent to a circle?', a:'A line that touches the circle at exactly one point. The tangent is perpendicular to the radius at the point of contact.', src:'JC Maths' },
+    { q:'Sin, cos, tan in a right triangle (SOH CAH TOA)?', a:'Sin θ = Opposite/Hypotenuse; Cos θ = Adjacent/Hypotenuse; Tan θ = Opposite/Adjacent.', src:'JC Maths' },
+    { q:'Area and circumference of a circle?', a:'Area = πr². Circumference = 2πr = πd. Where r = radius, d = diameter.', src:'JC Maths' },
+    { q:'What are the properties of a parallelogram?', a:'Opposite sides are parallel and equal. Opposite angles are equal. Diagonals bisect each other. A rectangle, rhombus, and square are all special parallelograms.', src:'JC Maths' },
+    { q:'What is the exterior angle theorem?', a:'The exterior angle of a triangle equals the sum of the two non-adjacent interior angles.', src:'JC Maths' },
+    { q:'What is a perpendicular bisector?', a:'A line that is perpendicular to a segment and passes through its midpoint. Any point on it is equidistant from both endpoints.', src:'JC Maths' },
+    { q:'What is the Sine Rule?', a:'a/sinA = b/sinB = c/sinC. Used to find missing sides or angles in non-right-angled triangles when you know two angles and a side.', src:'JC Maths' },
+  ],
+
+  'jc-maths-stats': [
+    { q:'What is the mean of a dataset?', a:'Sum of all values ÷ number of values. E.g. mean of 3, 5, 7, 9 = 24 ÷ 4 = 6.', src:'JC Maths' },
+    { q:'What is the median?', a:'The middle value when data is arranged in order. If even number of values, average the two middle values.', src:'JC Maths' },
+    { q:'What is the mode?', a:'The most frequently occurring value. A dataset can have no mode, one mode, or multiple modes.', src:'JC Maths' },
+    { q:'What is a bar chart vs histogram?', a:'Bar chart: for categorical data, bars don\'t touch. Histogram: for continuous data, bars touch; area of bar represents frequency.', src:'JC Maths' },
+    { q:'What is a stem-and-leaf plot?', a:'A way to display data where the "stem" shows the leading digits and "leaves" show the final digit. Useful for seeing distribution at a glance.', src:'JC Maths' },
+    { q:'What is the range?', a:'The spread of data: Range = maximum value − minimum value. A simple measure of dispersion.', src:'JC Maths' },
+    { q:'What is a frequency table?', a:'A table showing how many times each value (or group of values) appears in a dataset.', src:'JC Maths' },
+    { q:'What is probability? Range?', a:'The likelihood of an event occurring. Ranges from 0 (impossible) to 1 (certain). P(event) = favourable outcomes ÷ total outcomes.', src:'JC Maths' },
+  ],
+
+  'jc-maths-algebra': [
+    { q:'What is the quadratic formula?', a:'x = (−b ± √(b²−4ac)) / 2a. Solves ax² + bx + c = 0. The discriminant b²−4ac tells you how many real roots.', src:'JC Maths' },
+    { q:'How do you expand (x+2)(x+3)?', a:'FOIL: x² + 3x + 2x + 6 = x² + 5x + 6.', src:'JC Maths' },
+    { q:'How do you factorise x² + 7x + 12?', a:'Find two numbers that multiply to 12 and add to 7: 3 and 4. Answer: (x+3)(x+4).', src:'JC Maths' },
+    { q:'Slope-intercept form of a line?', a:'y = mx + c. m = slope (gradient), c = y-intercept. E.g. y = 2x + 3 has slope 2 and crosses y-axis at (0, 3).', src:'JC Maths' },
+    { q:'How to find slope between two points?', a:'m = (y₂ − y₁) / (x₂ − x₁). Rise over run.', src:'JC Maths' },
+    { q:'What does the discriminant tell you?', a:'b²−4ac > 0: two real roots. = 0: one repeated root. < 0: no real roots.', src:'JC Maths' },
+    { q:'How to solve simultaneous equations?', a:'E.g. 2x + y = 7 and x − y = 2. Add: 3x = 9, x = 3. Sub back: y = 1.', src:'JC Maths' },
+    { q:'What is scientific notation? Example?', a:'a × 10ⁿ where 1 ≤ a < 10. E.g. 0.000045 = 4.5 × 10⁻⁵.', src:'JC Maths' },
+    { q:'Solving inequality rule for negatives?', a:'When multiplying/dividing by a negative, flip the inequality sign. −3x > 9 → x < −3.', src:'JC Maths' },
+    { q:'What is a function? What does f(3) = 7 mean?', a:'A function maps each input to one output. f(3) = 7 means x = 3 gives output 7.', src:'JC Maths' },
+    { q:'Equation of line through (2,5) with slope 3?', a:'y − 5 = 3(x − 2) → y = 3x − 1.', src:'JC Maths' },
+    { q:'Expression vs equation?', a:'Expression: no equals sign (3x² + 2x). Equation: has an equals sign and can be solved (3x² + 2x = 8).', src:'JC Maths' },
+  ],
+
+  'lc-maths-calculus': [
+    { q:'Power rule for differentiation?', a:'d/dx (xⁿ) = nxⁿ⁻¹. E.g. d/dx (x⁴) = 4x³. Constant → 0.', src:'LC Maths' },
+    { q:'What does a derivative represent?', a:'The slope of the tangent to the curve at a given point — the instantaneous rate of change of y with respect to x.', src:'LC Maths' },
+    { q:'How to find a local max or min?', a:'Find f\'(x) = 0 (stationary points). f\'\'(x) > 0 = min; f\'\'(x) < 0 = max; f\'\'(x) = 0 = check further.', src:'LC Maths' },
+    { q:'Chain rule? Example?', a:'dy/dx = f\'(g(x)) × g\'(x). E.g. y = (3x+1)⁵ → dy/dx = 15(3x+1)⁴.', src:'LC Maths' },
+    { q:'Product rule?', a:'If y = uv, dy/dx = u(dv/dx) + v(du/dx).', src:'LC Maths' },
+    { q:'Quotient rule?', a:'If y = u/v, dy/dx = [v(du/dx) − u(dv/dx)] / v². "Low d-high minus high d-low over low squared."', src:'LC Maths' },
+    { q:'Derivative of eˣ and ln(x)?', a:'d/dx(eˣ) = eˣ. d/dx(eᵏˣ) = keᵏˣ. d/dx(ln x) = 1/x.', src:'LC Maths' },
+    { q:'Derivative of sin(x) and cos(x)?', a:'d/dx(sin x) = cos x. d/dx(cos x) = −sin x. d/dx(tan x) = sec²x.', src:'LC Maths' },
+    { q:'What does a definite integral represent?', a:'The area under the curve y = f(x) between two x-values. ∫[a to b] f(x) dx = F(b) − F(a).', src:'LC Maths' },
+    { q:'Integration power rule?', a:'∫xⁿ dx = xⁿ⁺¹/(n+1) + c (n ≠ −1). Add 1 to power, divide by new power, add constant c.', src:'LC Maths' },
+    { q:'How to find a tangent line?', a:'1) Find f\'(x); sub in x to get slope m. 2) Use y − y₁ = m(x − x₁).', src:'LC Maths' },
+    { q:'What is a point of inflection?', a:'Where the curve changes concavity — f\'\'(x) = 0 AND f\'\'(x) changes sign. f\'(x) does NOT need to equal zero.', src:'LC Maths' },
+    { q:'Area between two curves?', a:'∫[a to b] |f(x) − g(x)| dx. First find intersections for the limits a and b.', src:'LC Maths' },
+    { q:'What is a differential equation?', a:'An equation involving a function and its derivatives. E.g. dy/dx = ky → y = Aeᵏˣ (exponential growth/decay).', src:'LC Maths' },
+    { q:'Continuity condition at x = a?', a:'f(a) is defined; lim[x→a] f(x) exists; lim[x→a] f(x) = f(a). No holes, jumps, or vertical asymptotes.', src:'LC Maths' },
+    { q:'Fundamental Theorem of Calculus?', a:'∫[a to b] f(x) dx = F(b) − F(a) where F is any antiderivative. Connects differentiation and integration as inverses.', src:'LC Maths' },
+  ],
+
+  /* ── NEW SUBJECTS ── */
+  'lc-accounting-basics': [
+    { q:'What is double-entry bookkeeping?', a:'Every transaction is recorded in two accounts: one debit, one credit. Debits = Credits. The basis of all accounting.', src:'LC Accounting' },
+    { q:'What is a debit vs credit?', a:'Debit: an entry on the left side of an account. Credit: an entry on the right. Assets and expenses are debited when they increase.', src:'LC Accounting' },
+    { q:'What is a ledger?', a:'A book containing all accounts. Every transaction is posted from the books of first entry (e.g. sales daybook) into the relevant ledger accounts.', src:'LC Accounting' },
+    { q:'What is a trial balance?', a:'A list of all ledger account balances. If debit totals = credit totals, the books are arithmetically correct (but may still contain errors).', src:'LC Accounting' },
+    { q:'What is the sales daybook?', a:'A book of first entry recording all credit sales invoices in date order. Totals are posted to the sales account in the nominal ledger.', src:'LC Accounting' },
+    { q:'What is a bank reconciliation?', a:'A check that the cash book balance matches the bank statement balance. Differences arise from unpresented cheques and lodgements in transit.', src:'LC Accounting' },
+    { q:'What is depreciation?', a:'The systematic reduction in the value of a fixed asset over its useful life. Methods: straight-line (equal amounts each year) and reducing balance.', src:'LC Accounting' },
+    { q:'What is a creditor vs debtor?', a:'Debtor: someone who owes money to the business (asset). Creditor: someone the business owes money to (liability).', src:'LC Accounting' },
+    { q:'What is petty cash?', a:'A small fund of cash kept on hand for minor day-to-day expenses, recorded in a petty cash book and topped up to a fixed imprest amount.', src:'LC Accounting' },
+    { q:'What is the accruals concept?', a:'Revenue and expenses are recorded in the period they are earned/incurred, not when cash is received/paid. One of the fundamental accounting concepts.', src:'LC Accounting' },
+  ],
+
+  'lc-accounting-analysis': [
+    { q:'What is a trading account?', a:'Shows gross profit = Net sales − Cost of goods sold. The first section of the profit and loss account.', src:'LC Accounting' },
+    { q:'What is a profit and loss account?', a:'Shows net profit = Gross profit + Other income − Expenses. Measures overall profitability for a period.', src:'LC Accounting' },
+    { q:'What is a balance sheet?', a:'A snapshot of a firm\'s financial position at one date: Assets = Liabilities + Capital (Owner\'s equity).', src:'LC Accounting' },
+    { q:'What is the gross profit ratio?', a:'Gross Profit / Net Sales × 100. Shows how much profit is made on sales before expenses. Higher is better.', src:'LC Accounting' },
+    { q:'What is the net profit ratio?', a:'Net Profit / Net Sales × 100. Shows overall profitability after all expenses are deducted.', src:'LC Accounting' },
+    { q:'What is the current ratio?', a:'Current Assets / Current Liabilities. Measures short-term liquidity. Ideal: ~2:1. Below 1 = potential solvency problem.', src:'LC Accounting' },
+    { q:'What is the acid test ratio (quick ratio)?', a:'(Current Assets − Stock) / Current Liabilities. A stricter liquidity test. Ideal: ~1:1. Excludes stock as it\'s less liquid.', src:'LC Accounting' },
+    { q:'What is return on capital employed (ROCE)?', a:'Net Profit / Capital Employed × 100. Measures how efficiently a firm uses its capital to generate profit.', src:'LC Accounting' },
+    { q:'What is stock turnover?', a:'Cost of Goods Sold / Average Stock. How many times per year a business sells its entire stock. Higher = more efficient.', src:'LC Accounting' },
+    { q:'What is working capital?', a:'Current Assets − Current Liabilities. The capital available for day-to-day operations. Must be positive for a healthy business.', src:'LC Accounting' },
+  ],
+
+  'lc-econ-micro': [
+    { q:'What is the law of demand?', a:'As price rises, quantity demanded falls (inverse relationship) — assuming all other factors remain constant (ceteris paribus).', src:'LC Economics' },
+    { q:'What is the law of supply?', a:'As price rises, quantity supplied increases (direct relationship), because higher prices make production more profitable.', src:'LC Economics' },
+    { q:'What is equilibrium price?', a:'The price where quantity demanded = quantity supplied. There is no surplus or shortage at this price.', src:'LC Economics' },
+    { q:'What is price elasticity of demand (PED)?', a:'PED = % change in quantity demanded / % change in price. PED > 1 = elastic (demand is sensitive to price). PED < 1 = inelastic.', src:'LC Economics' },
+    { q:'What is a substitute good?', a:'A good that can replace another. If the price of butter rises, demand for margarine increases. They have a positive cross-price elasticity.', src:'LC Economics' },
+    { q:'What is a complementary good?', a:'A good used together with another. If price of cars rises, demand for petrol falls. They have a negative cross-price elasticity.', src:'LC Economics' },
+    { q:'What is a monopoly?', a:'A market with a single seller who controls the market. No close substitutes; high barriers to entry. Can set price above competitive level.', src:'LC Economics' },
+    { q:'What is perfect competition?', a:'Many buyers and sellers, identical products, perfect information, free entry and exit. Firms are price takers — they accept the market price.', src:'LC Economics' },
+    { q:'What is a consumer surplus?', a:'The difference between what a consumer is willing to pay and what they actually pay. Shown as the area above price and below the demand curve.', src:'LC Economics' },
+    { q:'What is market failure?', a:'When the free market fails to allocate resources efficiently. Causes: externalities, public goods, information asymmetry, and monopoly power.', src:'LC Economics' },
+    { q:'What is an externality?', a:'A cost or benefit that affects a third party not involved in the transaction. Negative (pollution, noise). Positive (education, vaccination).', src:'LC Economics' },
+    { q:'What is the short run vs long run in economics?', a:'Short run: at least one factor of production is fixed (usually capital). Long run: all factors are variable — firms can enter or exit the market.', src:'LC Economics' },
+  ],
+
+  'lc-econ-macro': [
+    { q:'What is GDP?', a:'Gross Domestic Product — the total value of all goods and services produced in a country in one year. Measures economic output.', src:'LC Economics' },
+    { q:'What is inflation?', a:'A sustained rise in the general price level, measured by the Consumer Price Index (CPI). Causes: demand-pull, cost-push, or excess money supply.', src:'LC Economics' },
+    { q:'What is unemployment?', a:'People of working age who are actively seeking work but cannot find it. Types: frictional, structural, cyclical, seasonal.', src:'LC Economics' },
+    { q:'What is the multiplier effect?', a:'An initial injection of spending causes a larger final increase in national income. If MPC = 0.8, multiplier = 1/(1−0.8) = 5.', src:'LC Economics' },
+    { q:'What is fiscal policy?', a:'Government use of taxation and spending to influence the economy. Expansionary: increase spending/cut taxes. Contractionary: opposite.', src:'LC Economics' },
+    { q:'What is monetary policy?', a:'Central bank control of money supply and interest rates to influence the economy. In Ireland/EU: set by the ECB.', src:'LC Economics' },
+    { q:'What is a balance of payments?', a:'A record of all financial transactions between a country and the rest of the world. Current account (trade) + capital account + financial account.', src:'LC Economics' },
+    { q:'What is the business cycle?', a:'The recurring pattern of economic expansion (boom), peak, contraction (recession), and trough in an economy over time.', src:'LC Economics' },
+    { q:'What is a recession?', a:'Two or more consecutive quarters of negative GDP growth. Associated with rising unemployment and falling consumer spending.', src:'LC Economics' },
+    { q:'What is comparative advantage?', a:'A country has a comparative advantage in producing a good if it can produce it at a lower opportunity cost than another country. Basis of international trade.', src:'LC Economics' },
+  ],
+
+  'jc-art-history': [
+    { q:'What is Impressionism?', a:'A late 19th-century French movement that captured fleeting moments of light and colour. Key artists: Monet, Renoir, Degas. Rejected precise lines and academic tradition.', src:'JC Art' },
+    { q:'What is Renaissance art?', a:'Art from 14th–17th century Italy emphasising realism, perspective, and classical ideals. Key artists: Leonardo da Vinci, Michelangelo, Raphael.', src:'JC Art' },
+    { q:'What is a still life painting?', a:'A painting of inanimate objects — typically food, flowers, or household items. Popular in Dutch Golden Age art (17th century).', src:'JC Art' },
+    { q:'What is a portrait?', a:'A depiction of a person, usually focusing on the face and expression. Could be formal (royal, official) or intimate (personal, emotional).', src:'JC Art' },
+    { q:'What is perspective in art?', a:'The technique of representing 3D objects on a 2D surface to create depth. Linear perspective uses converging lines to a vanishing point.', src:'JC Art' },
+    { q:'What is abstract art?', a:'Art that doesn\'t represent the real world literally — uses shapes, colours, and forms to express ideas or emotions. E.g. Kandinsky, Mondrian.', src:'JC Art' },
+    { q:'What is sculpture?', a:'Three-dimensional artwork created by carving, modelling, casting, or constructing. Materials: stone, bronze, clay, wood.', src:'JC Art' },
+    { q:'What is composition in art?', a:'The arrangement of visual elements within an artwork — how the artist organises shapes, colours, lines, and space to guide the viewer\'s eye.', src:'JC Art' },
+    { q:'What is Cubism?', a:'An early 20th-century movement that depicted subjects from multiple viewpoints simultaneously. Pioneered by Picasso and Braque.', src:'JC Art' },
+    { q:'What is the primary colour wheel?', a:'Primary colours (red, yellow, blue) cannot be mixed from other colours. Secondary colours are made by mixing two primaries: orange, green, purple.', src:'JC Art' },
+  ],
+
+  'lc-art-history': [
+    { q:'Who was Jack B. Yeats?', a:'Ireland\'s most celebrated painter (1871–1957). His later works were expressionist — vibrant, emotional depictions of Irish life, landscape, and mythology.', src:'LC Art' },
+    { q:'What is Post-Impressionism?', a:'Artists who built on Impressionism but with more structure, symbolism, or emotion. Key figures: Van Gogh, Gauguin, Cézanne, Seurat.', src:'LC Art' },
+    { q:'What characterises the Baroque period?', a:'17th–18th century art with dramatic movement, rich colour, and emotional intensity. Key artists: Caravaggio (tenebrism), Rubens, Rembrandt.', src:'LC Art' },
+    { q:'What is Expressionism?', a:'Early 20th-century movement where artists distorted reality to express emotional experience. E.g. Munch\'s "The Scream," German Expressionists.', src:'LC Art' },
+    { q:'What is the Celtic Revival in Irish art?', a:'Late 19th–early 20th-century movement drawing on ancient Celtic motifs, illuminated manuscripts (Book of Kells), and Irish mythology.', src:'LC Art' },
+    { q:'Who was Paul Henry?', a:'Irish painter (1876–1958) known for romantic landscapes of Connemara and Achill — windswept skies, thatched cottages, and turf stacks.', src:'LC Art' },
+    { q:'What is Modernism in art?', a:'A broad 20th-century movement rejecting tradition in favour of experimentation — includes Cubism, Surrealism, Abstract Expressionism.', src:'LC Art' },
+    { q:'What is Surrealism?', a:'A 1920s movement exploring the unconscious mind and dreams. Key artists: Dalí (melting clocks), Magritte (visual paradoxes), Miró.', src:'LC Art' },
+    { q:'What was the Bauhaus?', a:'A highly influential German school (1919–1933) that unified fine art, craft, and design. Emphasis on function, simplicity, and mass production.', src:'LC Art' },
+    { q:'What is chiaroscuro?', a:'The dramatic contrast between light and dark in a painting, used to create volume and atmosphere. Mastered by Caravaggio and Rembrandt.', src:'LC Art' },
+  ],
+
+  'jc-music-theory': [
+    { q:'What are the seven musical notes?', a:'C, D, E, F, G, A, B. The pattern repeats in octaves. A sharp (#) raises a note by a semitone; a flat (♭) lowers it by a semitone.', src:'JC Music' },
+    { q:'What is a time signature?', a:'Numbers at the start of a piece of music. Top number = beats per bar. Bottom number = type of note that gets one beat (4 = crotchet).', src:'JC Music' },
+    { q:'What is a crotchet, minim, and semibreve?', a:'Crotchet = 1 beat. Minim = 2 beats. Semibreve = 4 beats. A quaver = ½ beat.', src:'JC Music' },
+    { q:'What is a major vs minor key?', a:'Major keys sound bright and happy. Minor keys sound sad and dark. The difference lies in the pattern of tones and semitones in the scale.', src:'JC Music' },
+    { q:'What is dynamics in music?', a:'The volume of music. Piano (p) = soft. Forte (f) = loud. Crescendo = gradually louder. Decrescendo/diminuendo = gradually softer.', src:'JC Music' },
+    { q:'What is tempo?', a:'The speed of music. Largo = very slow. Andante = walking pace. Allegro = fast. Presto = very fast. Measured in BPM (beats per minute).', src:'JC Music' },
+    { q:'What is a chord?', a:'Three or more notes played simultaneously. A major triad is built on the 1st, 3rd, and 5th notes of the major scale.', src:'JC Music' },
+    { q:'What is rhythm vs melody?', a:'Rhythm: the pattern of long and short sounds and silences over time. Melody: a sequence of notes that forms a recognisable tune.', src:'JC Music' },
+    { q:'What is an interval?', a:'The distance in pitch between two notes. E.g. from C to G is a 5th (count: C=1, D=2, E=3, F=4, G=5).', src:'JC Music' },
+    { q:'What is a treble clef?', a:'A symbol at the start of a staff indicating the pitch of the notes. The treble clef assigns G to the second line from the bottom.', src:'JC Music' },
+  ],
+
+  'lc-music-theory': [
+    { q:'Who was Beethoven and why is he significant?', a:'Ludwig van Beethoven (1770–1827) was a German composer who bridged the Classical and Romantic periods. He continued composing after going deaf. Key works: 9 symphonies.', src:'LC Music' },
+    { q:'What is sonata form?', a:'A three-part structure: Exposition (two themes introduced), Development (themes explored and varied), Recapitulation (themes restated). Standard in Classical symphonies.', src:'LC Music' },
+    { q:'What is counterpoint?', a:'Two or more independent melodic lines played simultaneously. Mastered by J.S. Bach. A fugue is a complex contrapuntal form.', src:'LC Music' },
+    { q:'What is a symphony?', a:'A large-scale orchestral work, typically in four movements. The form was developed by Haydn and Mozart and expanded by Beethoven and Brahms.', src:'LC Music' },
+    { q:'What is the Romantic period in music?', a:'c.1820–1900. Music became more expressive, emotional, and nationalistic. Key composers: Brahms, Schumann, Chopin, Liszt, Wagner, Tchaikovsky.', src:'LC Music' },
+    { q:'What is Impressionism in music?', a:'A French movement (late 19th–early 20th century) evoking atmosphere rather than narrative. Key composer: Debussy. Blurred rhythms, modal scales, whole-tone scales.', src:'LC Music' },
+    { q:'What is a leitmotif?', a:'A recurring musical theme associated with a character, place, or idea. Used extensively by Wagner in his operas.', src:'LC Music' },
+    { q:'Who was W.A. Mozart?', a:'Austrian composer (1756–1791) who wrote over 600 works including symphonies, operas (Don Giovanni, The Magic Flute), and chamber music — a genius of the Classical period.', src:'LC Music' },
+    { q:'What is serialism / 12-tone technique?', a:'A 20th-century compositional method (Schoenberg) using all 12 notes of the chromatic scale in a fixed order (tone row) — no hierarchical key.', src:'LC Music' },
+    { q:'What is polyphony vs homophony?', a:'Polyphony: multiple independent melodic lines simultaneously (Bach fugues). Homophony: one main melody with chords as accompaniment (most popular music).', src:'LC Music' },
+  ],
+
+  'jc-tech-materials': [
+    { q:'What are ferrous and non-ferrous metals?', a:'Ferrous: contain iron (steel, cast iron) — rust if untreated. Non-ferrous: no iron (aluminium, copper, brass, gold) — do not rust.', src:'JC Technology' },
+    { q:'What is the difference between hardwood and softwood?', a:'Hardwood: from deciduous (broad-leaved) trees (oak, beech). Softwood: from coniferous (evergreen) trees (pine, spruce). Hardwoods are generally denser and more expensive.', src:'JC Technology' },
+    { q:'What is a polymer?', a:'A synthetic material made from long chains of repeating molecules. Examples: polyethylene (bags), PVC (pipes), polystyrene (packaging).', src:'JC Technology' },
+    { q:'What are thermoplastics vs thermosetting plastics?', a:'Thermoplastics: can be reheated and reshaped (acrylic, nylon, PVC). Thermosetting: permanently harden when heated and cannot be resoftened (epoxy, Bakelite).', src:'JC Technology' },
+    { q:'What is a composite material?', a:'A material made of two or more different materials combined to improve properties. Examples: fibreglass (glass fibres + resin), concrete (cement + aggregate).', src:'JC Technology' },
+    { q:'What is tensile strength vs compressive strength?', a:'Tensile strength: ability to resist being pulled apart (stretched). Compressive strength: ability to resist being crushed/squeezed.', src:'JC Technology' },
+    { q:'What are the stages of the design process?', a:'Identify the problem → Research → Generate ideas → Development → Model/prototype → Evaluate → Final solution.', src:'JC Technology' },
+    { q:'What is work hardening?', a:'When a metal is repeatedly hammered or bent, it becomes harder and more brittle due to changes in its internal grain structure.', src:'JC Technology' },
+    { q:'What is annealing?', a:'Heating a metal and allowing it to cool slowly to remove internal stresses and make it softer and easier to work with. Reverses work hardening.', src:'JC Technology' },
+    { q:'What is a joint in woodwork? Name two types.', a:'A joint connects two pieces of wood. Examples: mortice and tenon (strong, traditional), dovetail (interlocking, strong against pull), butt joint (simplest).', src:'JC Technology' },
+  ],
+
+  'jc-homeec-nutrition': [
+    { q:'What are macronutrients?', a:'Nutrients needed in large amounts: carbohydrates (energy), proteins (growth/repair), fats (energy storage, insulation, cell membranes).', src:'JC Home Economics' },
+    { q:'What are micronutrients?', a:'Nutrients needed in small amounts: vitamins (e.g. Vitamin C, D) and minerals (e.g. calcium, iron). Essential for regulating body functions.', src:'JC Home Economics' },
+    { q:'What is the role of protein?', a:'Growth, repair, and maintenance of body tissues. Also makes enzymes, hormones, and antibodies. Found in meat, fish, eggs, dairy, beans, and nuts.', src:'JC Home Economics' },
+    { q:'What is Vitamin C and why is it important?', a:'A water-soluble vitamin (ascorbic acid) needed for collagen synthesis, immune function, and iron absorption. Found in citrus fruit, peppers, kiwi.', src:'JC Home Economics' },
+    { q:'What is Vitamin D and where does it come from?', a:'A fat-soluble vitamin needed for calcium absorption and bone health. Main source: sunlight on skin. Also in oily fish, eggs, and fortified foods.', src:'JC Home Economics' },
+    { q:'What is calcium important for?', a:'Strong bones and teeth, muscle contraction, and blood clotting. Good sources: dairy, leafy greens, fortified plant milks.', src:'JC Home Economics' },
+    { q:'What is iron important for?', a:'Making haemoglobin in red blood cells to carry oxygen. Deficiency causes anaemia. Sources: red meat, liver, beans, dark leafy greens.', src:'JC Home Economics' },
+    { q:'What is fibre and why is it important?', a:'Non-digestible plant material that aids digestion, prevents constipation, and reduces risk of bowel disease. Found in wholegrain foods, vegetables, and fruit.', src:'JC Home Economics' },
+    { q:'What is the difference between saturated and unsaturated fats?', a:'Saturated (animal fats, coconut oil) — solid at room temperature, linked to heart disease. Unsaturated (olive oil, oily fish, nuts) — liquid, healthier for the heart.', src:'JC Home Economics' },
+    { q:'What is the food pyramid?', a:'A visual guide to healthy eating. Grains at the base (eat most), then fruit and vegetables, then protein, then dairy, then fats and sugars (eat least).', src:'JC Home Economics' },
+  ],
+
+  'lc-homeec-nutrition': [
+    { q:'What is the biological value (BV) of protein?', a:'Measures how efficiently the body uses a protein — i.e. how many essential amino acids it contains. Eggs have a BV of 100 (highest). Plant proteins are generally lower.', src:'LC Home Economics' },
+    { q:'What are essential amino acids?', a:'Amino acids the body cannot synthesise and must get from food. There are 9 essential amino acids. Animal proteins contain all 9 (complete proteins).', src:'LC Home Economics' },
+    { q:'What is kwashiorkor?', a:'A form of severe protein malnutrition, most common in children. Symptoms: oedema (swollen belly), muscle wasting, stunted growth.', src:'LC Home Economics' },
+    { q:'What is the role of carbohydrates?', a:'Primary energy source. Glucose is used directly by cells; excess stored as glycogen (liver, muscles) or converted to fat. RDA: 50% of daily calories.', src:'LC Home Economics' },
+    { q:'What is the glycaemic index (GI)?', a:'Ranks carbohydrates by how quickly they raise blood sugar. High GI (white bread) = rapid rise. Low GI (oats, lentils) = slow, sustained release.', src:'LC Home Economics' },
+    { q:'What are antioxidants?', a:'Compounds that neutralise free radicals, preventing cell damage. Include Vitamin C, Vitamin E, beta-carotene, and selenium. Found in colourful fruit and vegetables.', src:'LC Home Economics' },
+    { q:'What is the role of folate/folic acid?', a:'A B vitamin essential for DNA synthesis and red blood cell production. Critical before and during early pregnancy to prevent neural tube defects (spina bifida).', src:'LC Home Economics' },
+    { q:'What is metabolic rate?', a:'The rate at which the body burns energy. Basal metabolic rate (BMR) = energy needed at rest. Affected by age, sex, body composition, and activity level.', src:'LC Home Economics' },
+    { q:'What is osteoporosis?', a:'A bone disease where decreased bone density causes fragile, fracture-prone bones. Risk factors: low calcium, low Vitamin D, lack of exercise, menopause.', src:'LC Home Economics' },
+    { q:'What is food labelling?', a:'EU regulations require labels to show energy (kJ/kcal), fat, saturated fat, carbohydrate, sugar, protein, and salt per 100g and per portion.', src:'LC Home Economics' },
+  ],
+
+  'lc-agsc-plants': [
+    { q:'What are the horizons of soil?', a:'O (organic/humus layer), A (topsoil — most fertile), B (subsoil), C (parent rock/bedrock). Good agricultural soil has a deep, fertile A horizon.', src:'LC Agricultural Science' },
+    { q:'What is soil pH and why does it matter?', a:'Measures soil acidity/alkalinity. Most crops grow best at pH 6.5–7. Too acidic = nutrients locked up. Corrected by liming (adding calcium carbonate).', src:'LC Agricultural Science' },
+    { q:'What is photosynthesis and why is it essential to agriculture?', a:'Plants use sunlight, CO₂, and water to produce glucose (food) and oxygen. The foundation of all food chains — all agricultural production depends on it.', src:'LC Agricultural Science' },
+    { q:'What is nitrogen\'s role in plants?', a:'Essential for leaf and shoot growth — needed for chlorophyll and protein synthesis. Deficiency causes yellowing of leaves (chlorosis).', src:'LC Agricultural Science' },
+    { q:'What is phosphorus\'s role in plants?', a:'Needed for root development, energy transfer (ATP), and ripening of seeds. Deficiency causes poor root growth and purple-tinged leaves.', src:'LC Agricultural Science' },
+    { q:'What is the nitrogen cycle in agriculture?', a:'N₂ fixed by bacteria → ammonium → nitrates absorbed by plants → eaten by animals → returned to soil by decomposition → denitrification releases N₂.', src:'LC Agricultural Science' },
+    { q:'What is crop rotation?', a:'Growing different crops in a field each year in sequence. Prevents soil nutrient depletion, breaks pest cycles, and maintains soil structure.', src:'LC Agricultural Science' },
+    { q:'What is tillage farming?', a:'Cultivation of soil to grow arable crops (cereals, sugar beet, potatoes). Main tillage crops in Ireland: winter wheat, spring barley, oilseed rape.', src:'LC Agricultural Science' },
+    { q:'What is fertiliser — organic vs inorganic?', a:'Organic: natural materials (slurry, compost, farmyard manure) — slow release. Inorganic: manufactured chemical fertilisers (urea, CAN) — fast-acting.', src:'LC Agricultural Science' },
+    { q:'What is soil erosion and how is it prevented?', a:'Removal of topsoil by wind or water. Prevention: cover crops, contour ploughing, planting hedgerows, avoiding overgrazing.', src:'LC Agricultural Science' },
+  ],
+
+  'lc-agsc-animals': [
+    { q:'What are the main cattle breeds in Ireland?', a:'Dairy: Friesian/Holstein, Jersey. Beef: Hereford, Charolais, Angus. Dual purpose: Simmental, Limousin. The Friesian is the most common dairy breed.', src:'LC Agricultural Science' },
+    { q:'What is a ruminant?', a:'An animal with a four-chambered stomach (rumen, reticulum, omasum, abomasum) that can digest grass through fermentation. Examples: cattle, sheep, goats, deer.', src:'LC Agricultural Science' },
+    { q:'What is the oestrous cycle in cattle?', a:'The reproductive cycle of approx. 21 days. Oestrus (heat) lasts ~18 hours — the only time the cow will accept a bull. Gestation: ~283 days.', src:'LC Agricultural Science' },
+    { q:'What is artificial insemination (AI)?', a:'Introducing semen from a selected bull into a cow using a catheter. Allows use of superior genetics, avoids disease transmission, and is cost-effective.', src:'LC Agricultural Science' },
+    { q:'What is colostrum and why is it vital?', a:'The first milk produced after calving — rich in antibodies (immunoglobulins). Newborn calves must receive it within the first 6 hours to gain passive immunity.', src:'LC Agricultural Science' },
+    { q:'What is mastitis?', a:'Inflammation of the udder (mammary gland), usually caused by bacterial infection. Causes reduced milk quality and yield. Prevented by good milking hygiene.', src:'LC Agricultural Science' },
+    { q:'What is selective breeding?', a:'Choosing animals with desirable traits to reproduce — improving milk yield, growth rate, disease resistance, or meat quality over generations.', src:'LC Agricultural Science' },
+    { q:'What is the difference between a ewe, ram, and lamb?', a:'Ewe: female sheep. Ram: uncastrated male sheep. Wether: castrated male. Lamb: young sheep under one year old.', src:'LC Agricultural Science' },
+    { q:'What is BVD (Bovine Viral Diarrhoea)?', a:'A major viral disease of cattle causing reproductive failure, poor growth, and immunosuppression. Ireland has a mandatory national eradication programme.', src:'LC Agricultural Science' },
+    { q:'What is the role of the Department of Agriculture in Ireland?', a:'Regulates farming, manages EU farm payments (CAP), enforces animal welfare and food safety standards, and promotes sustainable agricultural practices.', src:'LC Agricultural Science' },
+  ],
+
+  'lc-classics-rome': [
+    { q:'What was the Roman Republic and when did it end?', a:'Rome\'s governing system (509–27 BC) with elected consuls and the Senate. It ended when Augustus Caesar became the first Roman Emperor in 27 BC.', src:'LC Classics' },
+    { q:'Who was Julius Caesar?', a:'Roman general and dictator (100–44 BC) who conquered Gaul, crossed the Rubicon, and was assassinated by senators (Ides of March, 44 BC). His death led to the civil wars that ended the Republic.', src:'LC Classics' },
+    { q:'What was the Roman Senate?', a:'The key governing body of Rome — a council of leading citizens (patricians and later plebeians) that advised magistrates and controlled finances and foreign policy.', src:'LC Classics' },
+    { q:'What was Roman gladiatorial combat?', a:'Armed combat between trained fighters in amphitheatres for public entertainment. Gladiators were often slaves, prisoners, or volunteers. Most famous venue: the Colosseum.', src:'LC Classics' },
+    { q:'What was the Roman army (legion)?', a:'A highly disciplined force of ~5,000 heavy infantry (legionaries). They conquered and maintained the Roman Empire through superior tactics, engineering, and discipline.', src:'LC Classics' },
+    { q:'What was Roman religion?', a:'Polytheistic — Romans worshipped many gods (Jupiter, Mars, Venus, Juno). They adopted Greek gods with new names. Emperor worship also became widespread.', src:'LC Classics' },
+    { q:'What was the role of women in Roman society?', a:'Women had no formal political rights but could own property and manage households. Wealthy women had more influence; slaves and lower-class women had very few rights.', src:'LC Classics' },
+    { q:'What was the Pax Romana?', a:'A period of relative peace and stability across the Roman Empire c. 27 BC – 180 AD, especially under Augustus. Trade, infrastructure, and culture flourished.', src:'LC Classics' },
+    { q:'What were Roman achievements in engineering?', a:'Roads, aqueducts, sewers, arches, concrete construction, underfloor heating (hypocaust). Their road network (over 80,000 km) unified the empire.', src:'LC Classics' },
+    { q:'What was the role of the Colosseum?', a:'Rome\'s greatest amphitheatre (completed 80 AD), holding 50,000 spectators. Used for gladiatorial contests, animal hunts, and public executions.', src:'LC Classics' },
+  ],
+
+  'lc-classics-greece': [
+    { q:'What was Athenian democracy?', a:'A form of direct democracy in 5th century BC Athens where all male citizens could vote and participate in the Assembly (Ekklesia). Excluded women, slaves, and foreigners.', src:'LC Classics' },
+    { q:'Who was Socrates?', a:'Athenian philosopher (470–399 BC) who used questioning (Socratic method) to examine truth and ethics. Executed by Athens for "corrupting youth" and impiety.', src:'LC Classics' },
+    { q:'What was the Trojan War (mythology)?', a:'A legendary war between Greece and Troy, sparked by Paris taking Helen from King Menelaus. Greeks used the Trojan Horse to enter and destroy Troy.', src:'LC Classics' },
+    { q:'What were the Olympic Games in ancient Greece?', a:'Athletic contests held every 4 years at Olympia in honour of Zeus, from 776 BC. Events included running, wrestling, discus, and the pentathlon.', src:'LC Classics' },
+    { q:'What was Greek theatre?', a:'Originated in Athens as religious festivals. Tragedies explored fate and suffering (Sophocles, Aeschylus, Euripides); comedies satirised politicians (Aristophanes).', src:'LC Classics' },
+    { q:'Who was Alexander the Great?', a:'Macedonian king (356–323 BC) who conquered the Persian Empire, Egypt, and as far as India — creating the largest empire the ancient world had seen.', src:'LC Classics' },
+    { q:'What was the Parthenon?', a:'A temple to Athena on the Acropolis in Athens, built c.447–438 BC. A masterpiece of Doric architecture and a symbol of Athenian democracy and power.', src:'LC Classics' },
+    { q:'Who was Homer?', a:'Greek epic poet (c.8th century BC) traditionally credited with composing the Iliad (Trojan War) and the Odyssey (Odysseus\'s journey home). Foundational texts of Western literature.', src:'LC Classics' },
+    { q:'What were the Spartan agoge?', a:'The rigorous state-run education and training programme for Spartan boys from age 7 — designed to create elite soldiers through hardship, discipline, and competition.', src:'LC Classics' },
+    { q:'What were the Greek city-states (polis)?', a:'Independent self-governing cities, each with its own laws and government. The most powerful were Athens (democracy, culture) and Sparta (military), which often clashed.', src:'LC Classics' },
+  ],
+
+  'jc-german-vocab': [
+    { q:'"My name is" in German?', a:'Ich heiße... (I am called...) or Mein Name ist... Both are acceptable introductions.', src:'JC German' },
+    { q:'How do you ask "how are you" in German?', a:'Wie geht es dir? (informal) / Wie geht es Ihnen? (formal). Responses: Gut, danke (good, thanks), Es geht (so-so), Nicht so gut (not so good).', src:'JC German' },
+    { q:'What are the three German genders?', a:'Der (masculine), Die (feminine), Das (neuter). Every German noun has a grammatical gender — must be learned with the noun.', src:'JC German' },
+    { q:'How do you form a simple question in German?', a:'Invert the subject and verb: "Du bist..." → "Bist du...?" (Are you...?). W-questions use question words: Was, Wo, Wann, Wer, Wie, Warum.', src:'JC German' },
+    { q:'How do you form the past tense (Perfekt)?', a:'Subject + haben/sein + past participle. E.g. Ich habe gegessen (I have eaten). Motion verbs use sein: Ich bin gefahren (I drove).', src:'JC German' },
+    { q:'German subject pronouns?', a:'ich (I), du (you-informal), er/sie/es (he/she/it), wir (we), ihr (you-plural), sie/Sie (they/you-formal).', src:'JC German' },
+    { q:'How do you say "I like" in German?', a:'Ich mag... + noun. Or Ich ... gern: Ich spiele gern Fußball (I like playing football). "I don\'t like" = Ich mag ... nicht.', src:'JC German' },
+    { q:'What is the Sie/du distinction?', a:'Du: informal (friends, family, children). Sie: formal (strangers, teachers, officials). Sie always takes a capital S. Using the wrong form is impolite.', src:'JC German' },
+    { q:'Numbers 1–10 in German?', a:'eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn.', src:'JC German' },
+    { q:'How do you say the time in German?', a:'Wie viel Uhr ist es? Es ist drei Uhr (3 o\'clock). Halb vier = half three (3:30). Viertel nach drei = quarter past three.', src:'JC German' },
+  ],
+
+  'lc-german-grammar': [
+    { q:'What are the four German cases?', a:'Nominative (subject), Accusative (direct object), Dative (indirect object), Genitive (possession). Articles and adjectives change depending on case.', src:'LC German' },
+    { q:'Nominative vs accusative articles?', a:'Nominative: der/die/das. Accusative: masculine changes: den. Der Mann → ich sehe den Mann.', src:'LC German' },
+    { q:'What is the dative case? Articles?', a:'Used for the indirect object. Articles: dem (m), der (f), dem (n), den + -n (plural). Ich gebe dem Mann das Buch.', src:'LC German' },
+    { q:'How do you form the future tense (Futur I)?', a:'Werden + infinitive. Ich werde gehen (I will go). Wird also expresses likelihood/intention.', src:'LC German' },
+    { q:'What is the imperfect (Präteritum)?', a:'Simple past, used mainly in writing. Ich war (I was), ich hatte (I had), ich machte (I made). Modal verbs always use Präteritum in spoken German too.', src:'LC German' },
+    { q:'What are modal verbs in German?', a:'können (can), müssen (must), wollen (want to), sollen (should), dürfen (may), mögen (like). They use Präteritum in speech: ich konnte, ich musste.', src:'LC German' },
+    { q:'What is the Konjunktiv II (conditional)?', a:'Used for hypothetical/polite situations. Ich würde gehen = I would go. Ich hätte (I would have), Ich wäre (I would be). Würde + infinitive is most common.', src:'LC German' },
+    { q:'What are separable verbs?', a:'Verbs with a prefix that splits off and goes to the end of the sentence. E.g. aufstehen (to get up): Ich stehe um 7 Uhr auf.', src:'LC German' },
+    { q:'What is the passive voice in German?', a:'Werden + past participle. Das Buch wird gelesen (The book is being read). Past passive: Das Buch wurde gelesen.', src:'LC German' },
+    { q:'What are relative clauses in German?', a:'A clause describing a noun, introduced by a relative pronoun (der/die/das) that agrees in gender/number. The verb goes to the end: Der Mann, der hier wohnt.', src:'LC German' },
+  ],
+
+  'jc-dcg-drawing': [
+    { q:'What is orthographic projection?', a:'A method of representing 3D objects using 2D views: front view, side view, and plan (top view). First-angle and third-angle projection are the two systems.', src:'JC DCG' },
+    { q:'What is first-angle vs third-angle projection?', a:'First-angle (European): views are placed opposite to where you look from. Third-angle (American): views are placed on the same side you look from.', src:'JC DCG' },
+    { q:'What is an isometric drawing?', a:'A 3D representation using 30° angles for horizontal edges and vertical lines for vertical edges. All edges are drawn to true length — no perspective.', src:'JC DCG' },
+    { q:'What is a scale drawing?', a:'A drawing where all measurements are reduced (or enlarged) by the same factor. Scale 1:50 means 1 mm on paper = 50 mm in reality.', src:'JC DCG' },
+    { q:'What is the difference between a line of symmetry and a point of symmetry?', a:'Line of symmetry: one half is a mirror image of the other. Point of symmetry (rotational): the shape looks the same when rotated 180° about a central point.', src:'JC DCG' },
+    { q:'What is a tangent to a circle in geometry?', a:'A straight line that touches the circle at exactly one point and is perpendicular to the radius at that point.', src:'JC DCG' },
+    { q:'How do you bisect an angle?', a:'Open the compass to any radius. Draw an arc centred at the vertex, marking two points on the angle\'s arms. Draw arcs from both points; their intersection gives the bisector direction.', src:'JC DCG' },
+    { q:'What is an auxiliary view?', a:'An extra view drawn to show a surface that is not parallel to any standard projection plane — typically used to show inclined surfaces in their true shape.', src:'JC DCG' },
+    { q:'What is a Loci problem?', a:'Finding all points satisfying a given geometric condition. E.g. the locus of points equidistant from two fixed points is the perpendicular bisector of the line joining them.', src:'JC DCG' },
+    { q:'What are the conventions for hidden detail lines?', a:'Hidden edges (not visible in a given view) are shown as dashed (broken) lines. Visible edges are shown as full solid lines. Centre lines are thin dash-dot lines.', src:'JC DCG' },
+  ],
+
+  'lc-dcg-cad': [
+    { q:'What is CAD (Computer-Aided Design)?', a:'Using computer software to create 2D and 3D designs. Benefits over manual drawing: accuracy, ease of editing, rendering, and sharing (DXF, DWG, PDF formats).', src:'LC DCG' },
+    { q:'What is a development (surface development)?', a:'The unfolding of a 3D solid\'s surfaces into a flat 2D pattern. Used in sheet metal work, packaging design. Types: parallel line, radial line, triangulation.', src:'LC DCG' },
+    { q:'What is oblique projection?', a:'A type of pictorial drawing with one face drawn to true shape (facing the viewer) and the receding edges drawn at 45° at half their true length (cabinet oblique).', src:'LC DCG' },
+    { q:'What is perspective drawing?', a:'A drawing technique simulating how the eye sees — parallel lines converge at vanishing points on the horizon line. One-point, two-point, and three-point perspective.', src:'LC DCG' },
+    { q:'What is a frustum of a cone?', a:'The portion of a cone between the base and a parallel cutting plane. Its surface development is a sector of a larger circle, with a smaller sector removed.', src:'LC DCG' },
+    { q:'What is interpenetration of solids?', a:'The line of intersection formed when two geometric solids pass through each other. Finding this line requires projecting points where surfaces meet.', src:'LC DCG' },
+    { q:'What is a helix and where is it used?', a:'A curve that spirals around a cylinder or cone at a constant rate (constant pitch). Used in screw threads, springs, spiral staircases.', src:'LC DCG' },
+    { q:'What is an epicycloid/hypocycloid?', a:'Curves traced by a point on a circle rolling outside (epi) or inside (hypo) another fixed circle. Epicycloid with small rolling circle = cardioid.', src:'LC DCG' },
+    { q:'What is a section view?', a:'A view showing the internal details of an object by imagining a cutting plane slicing through it. Cut surfaces are shown with hatching.', src:'LC DCG' },
+    { q:'What is solid modelling in CAD?', a:'Creating fully 3D representations of objects. Operations: extrusion, revolution, boolean operations (union, subtract, intersect). Used in engineering and product design.', src:'LC DCG' },
+  ],
+};
+
+/* ── STATE ── */
+let currentSubject = null, currentDeck = null;
+let currentCards = [], currentIndex = 0;
+let isFlipped = false, gotCount = 0, practiceCount = 0;
+let currentLevel = 'all';
+
+/* ── UTILS ── */
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const pg = document.getElementById('page-' + id);
+  if (pg) { pg.classList.add('active'); window.scrollTo(0,0); }
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (id === 'home') document.getElementById('nav-home').classList.add('active');
+  if (['decks','browse','search'].includes(id)) document.getElementById('nav-browse').classList.add('active');
+}
+
+/* ── HOME ── */
+function filterLevel(level) {
+  currentLevel = level;
+  document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + level).classList.add('active');
+  renderSubjects();
+}
+
+function renderSubjects() {
+  const subjects = SUBJECTS.filter(s => {
+    if (currentLevel === 'jc') return s.jc;
+    if (currentLevel === 'lc') return s.lc;
+    return true;
+  });
+  const grid = document.getElementById('subject-grid');
+  grid.innerHTML = subjects.map(s => {
+    const totalCards = DECKS.filter(d => d.subject === s.id).reduce((a,d) => {
+      return a + (CARDS[d.id] ? CARDS[d.id].length : d.cards);
+    }, 0);
+    const levels = [];
+    if (s.jc) levels.push('<span class="level-badge jc">JC</span>');
+    if (s.lc) levels.push('<span class="level-badge lc">LC</span>');
+    return `<div class="subject-card" onclick="openSubject('${s.id}')" style="--accent:${s.color}">
+      <style>.subject-card[onclick*="${s.id}"]::before { background: ${s.color}; filter: saturate(3); }</style>
+      <span class="subject-icon">${s.icon}</span>
+      <div class="subject-name">${s.name}</div>
+      <div class="subject-count">${totalCards} flashcards</div>
+      <div class="subject-levels">${levels.join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function updateStats() {
+  const totalCards = Object.values(CARDS).reduce((a, v) => a + v.length, 0);
+  document.getElementById('total-cards').textContent = totalCards + '+';
+  document.getElementById('total-decks').textContent = DECKS.length;
+  document.getElementById('total-subjects').textContent = SUBJECTS.length;
+}
+
+/* ── DECK LIST ── */
+function openSubject(subjectId) {
+  currentSubject = subjectId;
+  const subject = SUBJECTS.find(s => s.id === subjectId);
+  document.getElementById('deck-page-title').textContent = subject.icon + ' ' + subject.name;
+  const decks = DECKS.filter(d => d.subject === subjectId);
+  const total = decks.reduce((a, d) => a + (CARDS[d.id] ? CARDS[d.id].length : d.cards), 0);
+  document.getElementById('deck-page-subtitle').textContent = total + ' flashcards · ' + decks.length + ' decks';
+
+  const topics = ['All', ...new Set(decks.map(d => d.topic))];
+  document.getElementById('topic-filter').innerHTML = topics.map((t, i) =>
+    `<button class="topic-pill ${i===0?'active':''}" onclick="filterTopic('${t}',this)">${t}</button>`
+  ).join('');
+  renderDecks(decks);
+  showPage('decks');
+}
+
+function filterTopic(topic, btn) {
+  document.querySelectorAll('.topic-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  const decks = DECKS.filter(d => d.subject === currentSubject && (topic === 'All' || d.topic === topic));
+  renderDecks(decks);
+}
+
+function renderDecks(decks) {
+  document.getElementById('deck-grid').innerHTML = decks.map(d => {
+    const cards = CARDS[d.id] || [];
+    const count = cards.length || d.cards;
+    const done = parseInt(sessionStorage.getItem('done_' + d.id) || '0');
+    const pct = count > 0 ? Math.round(done / count * 100) : 0;
+    const doneLabel = done > 0 ? ` · ${pct}% done` : '';
+    const hasImages = cards.some(c => c.img);
+    const imgBadge = hasImages ? ' <span style="font-size:10px;background:#e3f2fd;color:#1565c0;padding:1px 6px;border-radius:6px;font-weight:600;letter-spacing:.03em">🖼 Visual</span>' : '';
+    return `<div class="deck-card" onclick="startDeck('${d.id}')">
+      <span class="deck-tag ${d.level}">${d.level.toUpperCase()}</span>${imgBadge}
+      <div class="deck-name">${d.name}</div>
+      <div class="deck-meta">${count} cards · ${d.topic}${doneLabel}</div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+/* ── STUDY ── */
+function startDeck(deckId) {
+  currentDeck = DECKS.find(d => d.id === deckId);
+  currentCards = CARDS[deckId] ? [...CARDS[deckId]] : [];
+  if (!currentCards.length) {
+    alert('More flashcards for this deck coming soon! Check back later.');
+    return;
+  }
+  currentIndex = 0; isFlipped = false; gotCount = 0; practiceCount = 0;
+  document.getElementById('study-title').textContent = currentDeck.name;
+  showPage('study');
+  renderCard();
+}
+
+function renderCard() {
+  const card = currentCards[currentIndex];
+  const fc = document.getElementById('flashcard');
+  fc.classList.remove('flipped');
+  isFlipped = false;
+  document.getElementById('flip-hint').style.display = 'flex';
+  document.getElementById('rating-row').style.display = 'none';
+
+  // Front image
+  const frontImgEl = document.getElementById('card-front-image');
+  if (card.img && DIAGRAMS[card.img]) {
+    frontImgEl.style.display = 'block';
+    frontImgEl.innerHTML = DIAGRAMS[card.img];
+    if (card.imgLabel) {
+      frontImgEl.innerHTML += `<div class="card-image-label">${card.imgLabel}</div>`;
+    }
+  } else {
+    frontImgEl.style.display = 'none';
+    frontImgEl.innerHTML = '';
+  }
+
+  // Back image (answer diagram)
+  const backImgEl = document.getElementById('card-back-image');
+  if (card.ansImg && DIAGRAMS[card.ansImg]) {
+    backImgEl.style.display = 'block';
+    backImgEl.innerHTML = DIAGRAMS[card.ansImg];
+  } else {
+    backImgEl.style.display = 'none';
+    backImgEl.innerHTML = '';
+  }
+
+  document.getElementById('card-q').textContent = card.q;
+  document.getElementById('card-a').textContent = card.a;
+  document.getElementById('card-src').textContent = card.src || '';
+
+  const pct = Math.round(currentIndex / currentCards.length * 100);
+  document.getElementById('study-progress-bar').style.width = pct + '%';
+  document.getElementById('study-progress-text').textContent = `Card ${currentIndex + 1} of ${currentCards.length}`;
+}
+
+function flipCard() {
+  if (isFlipped) return;
+  isFlipped = true;
+  document.getElementById('flashcard').classList.add('flipped');
+  document.getElementById('flip-hint').style.display = 'none';
+  document.getElementById('rating-row').style.display = 'flex';
+}
+
+function rateCard(got) {
+  if (got) gotCount++; else practiceCount++;
+  nextCard();
+}
+
+function nextCard() {
+  if (currentIndex < currentCards.length - 1) {
+    currentIndex++;
+    renderCard();
+  } else {
+    showComplete();
+  }
+}
+
+function prevCard() {
+  if (currentIndex > 0) { currentIndex--; renderCard(); }
+}
+
+function showComplete() {
+  try { sessionStorage.setItem('done_' + currentDeck.id, currentCards.length); } catch(e){}
+  const total = gotCount + practiceCount;
+  const pct = total > 0 ? Math.round(gotCount / total * 100) : 0;
+  document.getElementById('stat-got').textContent = gotCount;
+  document.getElementById('stat-practice').textContent = practiceCount;
+  document.getElementById('stat-pct').textContent = pct + '%';
+  showPage('complete');
+}
+
+function restartDeck() { startDeck(currentDeck.id); }
+
+function backFromStudy() {
+  if (currentSubject) openSubject(currentSubject);
+  else showPage('home');
+}
+
+/* ── SEARCH ── */
+function submitSearch() {
+  const val = document.getElementById('search-input').value.trim().toLowerCase();
+  if (!val) return;
+  const results = [];
+  for (const [deckId, cards] of Object.entries(CARDS)) {
+    const deck = DECKS.find(d => d.id === deckId);
+    if (!deck) continue;
+    const subject = SUBJECTS.find(s => s.id === deck.subject);
+    cards.forEach(card => {
+      if (card.q.toLowerCase().includes(val) ||
+          card.a.toLowerCase().includes(val) ||
+          deck.name.toLowerCase().includes(val) ||
+          (subject && subject.name.toLowerCase().includes(val)) ||
+          deck.topic.toLowerCase().includes(val)) {
+        results.push({ card, deck, subject });
+      }
+    });
+  }
+  document.getElementById('search-title').textContent =
+    results.length ? `${results.length} results for "${val}"` : `No results for "${val}"`;
+  const container = document.getElementById('search-results');
+  if (!results.length) {
+    container.innerHTML = '<div class="empty-state"><span class="empty-icon">🔍</span>No flashcards found. Try different keywords.</div>';
+  } else {
+    container.innerHTML = results.slice(0, 30).map(r =>
+      `<div class="result-item" onclick="startDeck('${r.deck.id}')">
+        <div class="result-subject">${r.subject?.icon||''} ${r.subject?.name||''} · ${r.deck.name}</div>
+        <div class="result-q">${r.card.q}</div>
+        <div class="result-tags">
+          <span class="deck-tag ${r.deck.level}">${r.deck.level.toUpperCase()}</span>
+          <span style="background:var(--surface2);color:var(--text3);font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;letter-spacing:.04em">${r.deck.topic}</span>
+        </div>
+      </div>`
+    ).join('');
+  }
+  showPage('search');
+}
+
+/* ── KEYBOARD ── */
+document.addEventListener('keydown', e => {
+  const studying = document.getElementById('page-study').classList.contains('active');
+  if (!studying) return;
+  if (e.code === 'Space') { e.preventDefault(); flipCard(); }
+  if (e.code === 'ArrowRight') nextCard();
+  if (e.code === 'ArrowLeft') prevCard();
+  if (e.key === 'g' || e.key === 'G') { if (isFlipped) rateCard(true); }
+  if (e.key === 'p' || e.key === 'P') { if (isFlipped) rateCard(false); }
+});
+
+/* ── BROWSE PAGE ── */
+function renderBrowseGrid() {
+  const grid = document.getElementById('browse-grid');
+  grid.innerHTML = SUBJECTS.map(s => {
+    const totalCards = DECKS.filter(d => d.subject === s.id)
+      .reduce((a,d) => a + (CARDS[d.id] ? CARDS[d.id].length : d.cards), 0);
+    const levels = [];
+    if (s.jc) levels.push('<span class="level-badge jc">JC</span>');
+    if (s.lc) levels.push('<span class="level-badge lc">LC</span>');
+    return `<div class="subject-card" onclick="openSubject('${s.id}')">
+      <span class="subject-icon">${s.icon}</span>
+      <div class="subject-name">${s.name}</div>
+      <div class="subject-count">${totalCards} flashcards</div>
+      <div class="subject-levels">${levels.join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+/* ── INIT ── */
+renderSubjects();
+renderBrowseGrid();
+updateStats();
+</script>
+</body>
+</html>
